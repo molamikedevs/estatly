@@ -1,0 +1,11 @@
+# Default owner for everything in the repo
+
+- @molamikedevs
+
+# Examples of path-specific ownership (how a real team scopes it):
+
+# /src/features/auth/ @molamikedevs
+
+# /src/components/ui/ @molamikedevs
+
+# *.yml @molamikedevs
