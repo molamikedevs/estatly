@@ -216,11 +216,6 @@ export type PropertiesQueryParams = QueryParams<
 
 // ─── Dashboard ────────────────────────────────────────
 
-export interface StatusCount {
-  status: string
-  count: number
-}
-
 export interface DashboardProperty {
   id: number
   title: string
@@ -228,27 +223,30 @@ export interface DashboardProperty {
   listing_type: ListingType
   status: PropertyStatus
   main_image: string | null
-  agent: { full_name: string } | null
+  neighborhood: string | null
 }
 
 export interface DashboardViewing {
   id: number
   scheduled_at: string
+  duration_minutes: number
   client_id: number | null
-  property: { id: number; title: string; main_image: string | null } | null
+  property: {
+    id: number
+    title: string
+    main_image: string | null
+    neighborhood: string | null
+  } | null
   client: { full_name: string } | null
+  agent: { full_name: string } | null
 }
 
 export interface DashboardData {
-  propertyCounts: StatusCount[]
-  clientCounts: StatusCount[]
-  pending: DashboardProperty[]
+  /** The next three viewings, soonest first */
   upcoming: DashboardViewing[]
-  stats: {
-    listings: number
-    published: number
-    underOffer: number
-    activeClients: number
-    viewingsNextWeek: number
-  }
+  pending: DashboardProperty[]
+  listingCount: number
+  /** { published: 14, sold: 2 }. A status with no rows is missing */
+  listingsByStatus: Record<string, number>
+  clientsByStatus: Record<string, number>
 }

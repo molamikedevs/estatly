@@ -1,7 +1,8 @@
 import { propertyTypes } from "@/lib/constants"
-import type { Property, StatusCount } from "@/types/database"
+import type { Property } from "@/types/database"
 import { tz } from "@date-fns/tz"
 import type { QueryClient } from "@tanstack/react-query"
+import { isToday, isTomorrow } from "date-fns"
 
 // The agency works in Dubai, so every date and time is shown and picked in
 // Dubai time, wherever the user is. The database stores UTC.
@@ -93,6 +94,29 @@ export function formatViewingTime(iso: string) {
   })
 }
 
+// "16:30" today, "Tomorrow at 10:00", or "Sat, Jan 2 at 11:00"
+export function formatViewingWhen(iso: string) {
+  const date = new Date(iso)
+  const time = formatViewingTime(iso)
+
+  if (isToday(date, { in: inDubai })) return time
+  if (isTomorrow(date, { in: inDubai })) return `Tomorrow at ${time}`
+
+  const day = date.toLocaleDateString("en-US", {
+    timeZone: DUBAI,
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  })
+  return `${day} at ${time}`
+}
+
+// "Four homes", but "12 homes": small numbers read better as words
+export function numberWord(n: number) {
+  const words = "No One Two Three Four Five Six Seven Eight Nine".split(" ")
+  return words[n] ?? String(n)
+}
+
 // RLS hides clients assigned to another agent, so say so instead of "Unknown"
 export function getClientLabel(viewing: {
   client: { full_name: string } | null
@@ -144,10 +168,8 @@ export function cleanSearch(term: string) {
     .trim()
 }
 
-// Turns rows into [{ status, count }], e.g. for the dashboard charts
-export function countByStatus(
-  rows: { status: string | null }[]
-): StatusCount[] {
+// Counts rows: { published: 14, sold: 2 }
+export function countByStatus(rows: { status: string | null }[]) {
   const counts: Record<string, number> = {}
 
   for (const row of rows) {
@@ -155,12 +177,7 @@ export function countByStatus(
     counts[status] = (counts[status] ?? 0) + 1
   }
 
-  return Object.entries(counts).map(([status, count]) => ({ status, count }))
-}
-
-// The count for one status, or 0 when it has no rows
-export function countOf(rows: StatusCount[], status: string) {
-  return rows.find((row) => row.status === status)?.count ?? 0
+  return counts
 }
 
 // A person's name and photo are joined into all of these lists, so a

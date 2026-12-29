@@ -1,5 +1,4 @@
 import ConfirmDelete from "@/components/common/ConfirmDelete"
-import CreateButton from "@/components/common/CreateButton"
 import DataRenderer from "@/components/common/DataRenderer"
 import PageHeader from "@/components/common/PageHeader"
 import Pagination from "@/components/common/Pagination"
@@ -8,8 +7,8 @@ import { EMPTY_VIEWINGS, EMPTY_VIEWINGS_FILTERED } from "@/lib/states"
 import { cn } from "@/lib/utils"
 import { gridColumns } from "./gridColumns"
 import RescheduleForm from "./RescheduleForm"
+import ScheduleViewing from "./ScheduleViewing"
 import { useViewingsTable } from "./useViewingsTable"
-import ViewingForm from "./ViewingForm"
 import ViewingItem from "./ViewingItem"
 import ViewingsOperations from "./ViewingsOperations"
 import ViewingsSkeleton from "./ViewingsSkeleton"
@@ -44,13 +43,7 @@ export default function ViewingsTable() {
           isLoading={isLoading}
         />
 
-        <CreateButton
-          label="Schedule viewing"
-          title="Schedule a viewing"
-          description="Pick the property, the client and a time."
-        >
-          {(onClose) => <ViewingForm onClose={onClose} />}
-        </CreateButton>
+        <ScheduleViewing />
       </div>
 
       {/* Always visible, so a search or filter with no results can be cleared */}
