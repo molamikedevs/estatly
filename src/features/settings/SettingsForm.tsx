@@ -12,70 +12,68 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      <div className="divide-y rounded-xl border bg-card">
-        <PageSection
-          title="Agency"
-          description="Your agency's name and how clients reach the office."
-        >
+      <PageSection
+        title="Agency"
+        description="Your agency's name and how clients reach the office."
+      >
+        <TextField
+          control={control}
+          name="name"
+          id="agency-name"
+          label="Agency name"
+        />
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
           <TextField
             control={control}
-            name="name"
-            id="agency-name"
-            label="Agency name"
+            name="contact_email"
+            id="agency-email"
+            label="Contact email"
+            type="email"
+            placeholder="office@agency.ae"
+            optional
           />
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <TextField
-              control={control}
-              name="contact_email"
-              id="agency-email"
-              label="Contact email"
-              type="email"
-              placeholder="office@agency.ae"
-              optional
-            />
-            <TextField
-              control={control}
-              name="contact_phone"
-              id="agency-phone"
-              label="Contact phone"
-              type="tel"
-              placeholder="+971 4 000 0000"
-              optional
-            />
-          </div>
-        </PageSection>
+          <TextField
+            control={control}
+            name="contact_phone"
+            id="agency-phone"
+            label="Contact phone"
+            type="tel"
+            placeholder="+971 4 000 0000"
+            optional
+          />
+        </div>
+      </PageSection>
 
-        <PageSection
-          title="Commission"
-          description="Used to estimate the agency's earnings on each listing. Prices are in AED."
-        >
-          <div className="sm:max-w-48">
-            <TextField
-              control={control}
-              name="commission_rate"
-              id="commission-rate"
-              label="Rate (%)"
-              type="number"
-              placeholder="2"
-            />
-          </div>
-        </PageSection>
+      <PageSection
+        title="Commission"
+        description="Used to estimate the agency's earnings on each listing. Prices are in AED."
+      >
+        <div className="sm:max-w-48">
+          <TextField
+            control={control}
+            name="commission_rate"
+            id="commission-rate"
+            label="Rate (%)"
+            type="number"
+            placeholder="2"
+          />
+        </div>
+      </PageSection>
 
-        <PageSection
-          title="Viewings"
-          description="How long a new viewing lasts by default. It can still be changed when scheduling."
-        >
-          <div className="sm:max-w-48">
-            <SelectField
-              control={control}
-              name="default_viewing_duration"
-              id="viewing-duration"
-              label="Default length"
-              options={durationOptions}
-            />
-          </div>
-        </PageSection>
-      </div>
+      <PageSection
+        title="Viewings"
+        description="How long a new viewing lasts by default. It can still be changed when scheduling."
+      >
+        <div className="sm:max-w-48">
+          <SelectField
+            control={control}
+            name="default_viewing_duration"
+            id="viewing-duration"
+            label="Default length"
+            options={durationOptions}
+          />
+        </div>
+      </PageSection>
 
       {formState.isDirty && (
         <SaveBar isPending={isPending} onDiscard={() => reset()} />

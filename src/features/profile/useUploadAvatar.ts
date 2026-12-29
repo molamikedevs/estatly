@@ -47,5 +47,5 @@ export function useUploadAvatar() {
     }
   }
 
-  return { selectFile, isProcessing, isBusy: isProcessing || isPending }
+  return { selectFile, isBusy: isProcessing || isPending }
 }

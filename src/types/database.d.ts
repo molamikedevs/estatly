@@ -68,12 +68,19 @@ export interface UserLogin {
 
 // A profile plus their workload, counted in the same query
 export interface TeamMember extends UserProfile {
-  listing_count: number
+  listings: HomePreview[]
   active_client_count: number
   upcoming_viewing_count: number
 }
 
 // ─── Properties ───────────────────────────────────────
+
+// Just enough of a property to show its photo and link to it
+export interface HomePreview {
+  id: number
+  title: string
+  main_image: string | null
+}
 
 export interface PropertyAgent {
   full_name: string
@@ -162,7 +169,7 @@ export interface Client {
   agent: ClientAgent | null
   viewing_count: number
   // The property from their latest viewing
-  latest_home: { id: number; title: string; main_image: string | null } | null
+  latest_home: HomePreview | null
 }
 
 // ─── Settings ─────────────────────────────────────────

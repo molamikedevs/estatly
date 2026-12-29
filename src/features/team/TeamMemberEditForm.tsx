@@ -1,5 +1,7 @@
 import { FormFooter } from "@/components/form-components/FormFooter"
 import TextField from "@/components/form-components/TextField"
+import { Button } from "@/components/ui/button"
+import { isDemoEmail } from "@/lib/demo"
 import {
   teamMemberFormSchema,
   type TeamMemberFormValues,
@@ -7,6 +9,7 @@ import {
 import type { TeamMember } from "@/types/database"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
+import { useSetMemberActive } from "./useSetMemberActive"
 import { useUpdateTeamMember } from "./useUpdateTeamMember"
 
 interface TeamMemberEditFormProps {
@@ -40,13 +43,7 @@ export default function TeamMemberEditForm({
       noValidate
       className="flex flex-1 flex-col overflow-hidden"
     >
-      <div className="flex-1 space-y-5 overflow-y-auto px-6 py-6">
-        {/* Email is their sign-in, so it is shown but not editable */}
-        <div className="rounded-lg bg-muted p-3 text-sm">
-          <p className="text-muted-foreground">Signs in with</p>
-          <p className="truncate font-medium">{member.email}</p>
-        </div>
-
+      <div className="flex-1 space-y-7 overflow-y-auto px-6 py-6">
         <TextField
           control={control}
           name="full_name"
@@ -70,6 +67,8 @@ export default function TeamMemberEditForm({
           placeholder="Residential sales"
           optional
         />
+
+        <AccessSection member={member} onClose={onClose} />
       </div>
 
       <FormFooter
@@ -80,5 +79,37 @@ export default function TeamMemberEditForm({
         submittingLabel="Saving…"
       />
     </form>
+  )
+}
+
+// Removing access keeps the person's work. It only stops them signing in
+function AccessSection({ member, onClose }: TeamMemberEditFormProps) {
+  const { setActive, isPending } = useSetMemberActive()
+
+  // The database also blocks this; hiding it avoids a confusing error
+  if (isDemoEmail(member.email)) return null
+
+  return (
+    <section className="border-t pt-7">
+      <h3 className="text-xl">Access</h3>
+      <p className="mt-1 mb-4 text-muted-foreground">
+        {member.is_active
+          ? "Without access they can't sign in. Their listings and clients stay."
+          : "They can't sign in now. Their listings and clients are still here."}
+      </p>
+      <Button
+        type="button"
+        variant="outline"
+        disabled={isPending}
+        onClick={() =>
+          setActive(
+            { userId: member.user_id, isActive: !member.is_active },
+            { onSuccess: onClose }
+          )
+        }
+      >
+        {member.is_active ? "Remove access" : "Give access again"}
+      </Button>
+    </section>
   )
 }

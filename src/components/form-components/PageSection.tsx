@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 
+// One part of Settings or Profile: the words on the left, the fields on the right
 export default function PageSection({
   title,
   description,
@@ -10,12 +11,12 @@ export default function PageSection({
   children: ReactNode
 }) {
   return (
-    <section className="grid gap-4 p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-10">
+    <section className="grid gap-x-16 gap-y-5 border-t py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:py-10">
       <div>
-        <h2 className="font-medium">{title}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+        <h2 className="text-2xl">{title}</h2>
+        <p className="mt-1.5 max-w-sm text-muted-foreground">{description}</p>
       </div>
-      <div className="min-w-0 space-y-5">{children}</div>
+      <div className="min-w-0 space-y-6">{children}</div>
     </section>
   )
 }

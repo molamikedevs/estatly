@@ -30,9 +30,7 @@ export default function PasswordForm() {
         title="Password"
         description="Shared demo accounts keep the same password for everyone."
       >
-        <p className="text-sm text-muted-foreground">
-          Password changes are turned off for demo accounts.
-        </p>
+        <p>Password changes are turned off for demo accounts.</p>
       </PageSection>
     )
   }
@@ -43,7 +41,7 @@ export default function PasswordForm() {
         title="Password"
         description="At least 8 characters. You stay signed in after changing it."
       >
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
           <PasswordField
             control={control}
             name="password"
@@ -60,12 +58,9 @@ export default function PasswordForm() {
           />
         </div>
 
-        {/* Wrapper keeps the button its natural width */}
-        <div className="flex">
-          <Button type="submit" disabled={isPending}>
-            {isPending ? "Updating…" : "Update password"}
-          </Button>
-        </div>
+        <Button type="submit" disabled={isPending}>
+          {isPending ? "Saving…" : "Save new password"}
+        </Button>
       </PageSection>
     </form>
   )

@@ -1,9 +1,7 @@
-import UserAvatar from "@/components/common/UserAvatar"
-import { Button } from "@/components/ui/button"
+import Photo from "@/components/common/Photo"
 import { IMAGE_TYPES } from "@/lib/constants"
-import { formatDate } from "@/lib/helpers"
+import { formatDate, getInitials } from "@/lib/helpers"
 import type { UserProfile } from "@/types/database"
-import { Camera } from "lucide-react"
 import { useRef } from "react"
 import { useUploadAvatar } from "./useUploadAvatar"
 
@@ -18,41 +16,34 @@ export default function ProfileHeader({
   email,
   memberSince,
 }: ProfileHeaderProps) {
-  const { selectFile, isProcessing, isBusy } = useUploadAvatar()
+  const { selectFile, isBusy } = useUploadAvatar()
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const buttonLabel = isProcessing
-    ? "Optimizing…"
-    : isBusy
-      ? "Uploading…"
-      : "Change photo"
-
   return (
-    <section className="flex flex-col gap-5 rounded-xl border bg-card p-5 sm:flex-row sm:items-center sm:p-6">
-      <UserAvatar name={profile.full_name} src={profile.avatar} size="xl" />
-
-      <div className="min-w-0 flex-1">
-        <h2 className="truncate text-xl font-semibold">{profile.full_name}</h2>
-        <p className="truncate text-sm text-muted-foreground">
-          <span className="capitalize">{profile.role}</span> · {email}
-        </p>
-        {memberSince && (
-          <p className="text-sm text-muted-foreground">
-            Member since {formatDate(memberSince)}
-          </p>
-        )}
+    <header className="mb-8 flex flex-wrap items-center gap-x-8 gap-y-5 lg:mb-11">
+      <div className="flex size-28 items-center justify-center bg-muted font-heading text-3xl lg:size-36">
+        <Photo src={profile.avatar} fallback={getInitials(profile.full_name)} />
       </div>
 
-      <Button
-        type="button"
-        variant="outline"
-        disabled={isBusy}
-        onClick={() => inputRef.current?.click()}
-        className="self-start sm:self-center"
-      >
-        <Camera />
-        {buttonLabel}
-      </Button>
+      <div className="min-w-0">
+        <h1>{profile.full_name}</h1>
+        <p className="mt-1 text-muted-foreground">
+          <span className="capitalize">{profile.role}</span>, {email}
+        </p>
+        {memberSince && (
+          <p className="text-muted-foreground">
+            On the team since {formatDate(memberSince)}
+          </p>
+        )}
+        <button
+          type="button"
+          disabled={isBusy}
+          onClick={() => inputRef.current?.click()}
+          className="mt-2 text-link disabled:opacity-50"
+        >
+          {isBusy ? "Saving the photo…" : "Change photo"}
+        </button>
+      </div>
 
       {/* Hidden file picker, opened by the button above */}
       <input
@@ -68,6 +59,6 @@ export default function ProfileHeader({
           if (file) selectFile(file)
         }}
       />
-    </section>
+    </header>
   )
 }
