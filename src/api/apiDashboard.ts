@@ -1,6 +1,7 @@
 import { countByStatus, countOf } from "@/lib/counts"
 import { toRequestError } from "@/lib/errors"
 import { supabase } from "@/lib/supabase"
+import { inDubai } from "@/lib/time-zone"
 import type {
   DashboardData,
   DashboardProperty,
@@ -13,8 +14,8 @@ export async function getDashboardApi(
   role: UserRole,
   userId: string
 ): Promise<DashboardData> {
-  // Midnight today, and midnight seven days later
-  const today = startOfToday()
+  // Midnight today in Dubai, and midnight seven days later
+  const today = startOfToday({ in: inDubai })
   const inSevenDays = addDays(today, 7)
 
   // Oldest first, so the listing that has waited longest comes first

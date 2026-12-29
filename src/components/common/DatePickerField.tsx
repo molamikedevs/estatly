@@ -8,7 +8,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import { DUBAI, inDubai } from "@/lib/time-zone"
 import { cn } from "@/lib/utils"
+import { TZDate } from "@date-fns/tz"
+import { startOfToday } from "date-fns"
 import { CalendarDays } from "lucide-react"
 import { useState } from "react"
 import {
@@ -26,7 +29,7 @@ interface DatePickerFieldProps<T extends FieldValues> {
   label: string
   required?: boolean
   optional?: boolean
-  /** Show a time input alongside the date. Default false. */
+  /** Show a time input alongside the date, in Dubai time. Default false. */
   withTime?: boolean
   /** Restrict selectable dates. */
   fromYear?: number
@@ -37,9 +40,11 @@ interface DatePickerFieldProps<T extends FieldValues> {
 
 /* ── value <-> Date helpers ───────────────────────────── */
 
-function parseValue(value: string): Date | undefined {
+// With a time, the value is a real moment, so read it on Dubai's clock.
+// TZDate is a Date whose getHours, setHours and so on use that time zone.
+function parseValue(value: string, withTime: boolean): Date | undefined {
   if (!value) return undefined
-  const d = new Date(value)
+  const d = withTime ? new TZDate(value, DUBAI) : new Date(value)
   return isNaN(d.getTime()) ? undefined : d
 }
 
@@ -88,14 +93,14 @@ export default function DatePickerField<T extends FieldValues>({
       control={control}
       name={name}
       render={({ field, fieldState }) => {
-        const selected = parseValue(field.value)
+        const selected = parseValue(field.value, withTime)
 
-        // Apply a time string to the selected date (or today)
+        // Apply a time string to the selected date (or today), Dubai time
         function applyTime(time: string) {
-          const base = selected ? new Date(selected) : new Date()
+          const base = new TZDate(selected ?? new Date(), DUBAI)
           const [h, m] = time.split(":").map(Number)
           base.setHours(h || 0, m || 0, 0, 0)
-          field.onChange(base.toISOString())
+          field.onChange(new Date(base).toISOString())
         }
 
         function handleSelectDate(date: Date | undefined) {
@@ -107,7 +112,7 @@ export default function DatePickerField<T extends FieldValues>({
           if (withTime && selected) {
             date.setHours(selected.getHours(), selected.getMinutes(), 0, 0)
           }
-          field.onChange(date.toISOString())
+          field.onChange(new Date(date).toISOString())
           if (!withTime) setOpen(false)
         }
 
@@ -152,16 +157,15 @@ export default function DatePickerField<T extends FieldValues>({
                 <Calendar
                   mode="single"
                   selected={selected}
+                  timeZone={withTime ? DUBAI : undefined}
                   onSelect={handleSelectDate}
                   captionLayout={fromYear || toYear ? "dropdown" : "label"}
                   startMonth={fromYear ? new Date(fromYear, 0) : undefined}
                   endMonth={toYear ? new Date(toYear, 11) : undefined}
                   disabled={(date) => {
                     if (disableFuture && date > new Date()) return true
-                    if (disablePast) {
-                      const today = new Date()
-                      today.setHours(0, 0, 0, 0)
-                      if (date < today) return true
+                    if (disablePast && date < startOfToday({ in: inDubai })) {
+                      return true
                     }
                     return false
                   }}
@@ -174,7 +178,7 @@ export default function DatePickerField<T extends FieldValues>({
                       htmlFor={`${id}-time`}
                       className="mb-1.5 block text-xs font-medium text-muted-foreground"
                     >
-                      Time
+                      Time in Dubai
                     </label>
                     <Input
                       id={`${id}-time`}
