@@ -36,33 +36,31 @@ export default function ProfileDetailsForm({
 
   return (
     <form onSubmit={onSubmit} noValidate>
-      <div className="rounded-xl border bg-card">
-        <PageSection
-          title="Details"
-          description="Shown to your team on cards and lists. Your name, email and role are set by your admin."
-        >
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <TextField
-              control={control}
-              name="phone"
-              id="profile-phone"
-              label="Phone"
-              type="tel"
-              autoComplete="tel"
-              placeholder="+971 50 000 0000"
-              optional
-            />
-            <TextField
-              control={control}
-              name="specialization"
-              id="profile-specialization"
-              label="Specialization"
-              placeholder="Residential sales"
-              optional
-            />
-          </div>
-        </PageSection>
-      </div>
+      <PageSection
+        title="Details"
+        description="Your team sees these. Your name, email and role are set by your admin."
+      >
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+          <TextField
+            control={control}
+            name="phone"
+            id="profile-phone"
+            label="Phone"
+            type="tel"
+            autoComplete="tel"
+            placeholder="+971 50 000 0000"
+            optional
+          />
+          <TextField
+            control={control}
+            name="specialization"
+            id="profile-specialization"
+            label="Specialization"
+            placeholder="Residential sales"
+            optional
+          />
+        </div>
+      </PageSection>
 
       {formState.isDirty && (
         <SaveBar isPending={isPending} onDiscard={() => reset()} />

@@ -1,7 +1,7 @@
 import PasswordField from "@/components/form-components/PasswordField"
 import TextField from "@/components/form-components/TextField"
 import { Button } from "@/components/ui/button"
-import { useLogin } from "@/features/auth/useLogin"
+import { useLogin } from "./useLogin"
 import { DEMO_ACCOUNTS, DEMO_PASSWORD, type DemoRole } from "@/lib/demo"
 import { loginSchema } from "@/lib/validation"
 import { zodResolver } from "@hookform/resolvers/zod"

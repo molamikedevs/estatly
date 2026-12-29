@@ -1,5 +1,5 @@
-import { useCreateProperty } from "@/features/properties/useCreateProperty"
-import { useUpdateProperty } from "@/features/properties/useUpdateProperty"
+import { useCreateProperty } from "./useCreateProperty"
+import { useUpdateProperty } from "./useUpdateProperty"
 import { propertyFormSchema } from "@/lib/validation"
 import type { Property } from "@/types/database"
 import type { PropertyFormValues } from "@/types/global"

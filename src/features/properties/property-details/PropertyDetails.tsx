@@ -2,7 +2,7 @@ import EmptyMessage from "@/components/common/EmptyMessage"
 import ErrorMessage from "@/components/common/ErrorMessage"
 import Loader from "@/components/common/Loader"
 import PageTitle from "@/components/common/PageTitle"
-import { useProperty } from "@/features/properties/useProperty"
+import { useProperty } from "../useProperty"
 import { EMPTY_PROPERTY } from "@/lib/states"
 import PropertyDetailsContent from "./PropertyDetailsContent"
 

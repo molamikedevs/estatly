@@ -1,22 +1,20 @@
 import ErrorMessage from "@/components/common/ErrorMessage"
-import PageHeader from "@/components/common/PageHeader"
+import PageTitle from "@/components/common/PageTitle"
+import { Skeleton } from "@/components/ui/skeleton"
 import { useSettings } from "@/hooks/useSettings"
 import SettingsForm from "./SettingsForm"
-import SettingsSkeleton from "./SettingsSkeleton"
 
 export default function AgencySettings() {
   const { isLoading, settings, error, refetch } = useSettings()
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-6">
-      <PageHeader
-        title="Settings"
-        subText="Agency details and defaults for the whole team"
-      />
+    <>
+      <PageTitle title="Settings" />
+      <h1 className="mb-6 lg:mb-9">Settings for the whole agency</h1>
 
-      {isLoading && <SettingsSkeleton />}
+      {isLoading && <Skeleton className="h-96" />}
       {error && <ErrorMessage error={error} onRetry={() => refetch()} />}
       {settings && <SettingsForm settings={settings} />}
-    </div>
+    </>
   )
 }

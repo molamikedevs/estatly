@@ -14,6 +14,7 @@ export function useUpdateProperty() {
       queryClient.invalidateQueries({ queryKey: ["property"] })
       queryClient.invalidateQueries({ queryKey: ["dashboard"] })
       queryClient.invalidateQueries({ queryKey: ["clients"] })
+      queryClient.invalidateQueries({ queryKey: ["team"] })
       queryClient.invalidateQueries({ queryKey: ["viewings"] })
     },
 

@@ -1,125 +1,101 @@
 import CreateButton from "@/components/common/CreateButton"
 import DataRenderer from "@/components/common/DataRenderer"
-import PageHeader from "@/components/common/PageHeader"
-import FormSheet from "@/components/form-components/FormSheet"
+import PageTitle from "@/components/common/PageTitle"
+import { Skeleton } from "@/components/ui/skeleton"
+import { useUser } from "@/hooks/useUser"
+import { numberWord } from "@/lib/helpers"
 import { EMPTY_AGENTS, EMPTY_MANAGERS } from "@/lib/states"
 import type { CreatableRole, TeamMember } from "@/types/database"
 import { NavLink } from "react-router-dom"
-import TeamMemberCard from "./TeamMemberCard"
 import TeamMemberCreateForm from "./TeamMemberCreateForm"
-import TeamMemberEditForm from "./TeamMemberEditForm"
-import TeamSkeleton from "./TeamSkeleton"
-import { useTeamMemberList } from "./useTeamMemberList"
+import TeamMemberRow from "./TeamMemberRow"
+import { useTeam } from "./useTeam"
 
 // The only differences between /agents and /managers
 const COPY = {
-  agent: { title: "Agents", empty: EMPTY_AGENTS },
-  manager: { title: "Managers", empty: EMPTY_MANAGERS },
+  agent: { title: "Agents", one: "agent", many: "agents", empty: EMPTY_AGENTS },
+  manager: {
+    title: "Managers",
+    one: "manager",
+    many: "managers",
+    empty: EMPTY_MANAGERS,
+  },
 }
 
 export default function TeamMemberList({ role }: { role: CreatableRole }) {
-  const {
-    team,
-    active,
-    inactive,
-    isLoading,
-    error,
-    refetch,
-    isAdmin,
-    editTarget,
-    openEdit,
-    closeEdit,
-    toggleActive,
-  } = useTeamMemberList(role)
+  const { user } = useUser()
+  const { team, isLoading, error, refetch } = useTeam(role)
+  const { title, one, many, empty } = COPY[role]
 
-  const { title, empty } = COPY[role]
+  // Only admins manage people; managers see the agents, without "Edit"
+  const isAdmin = user?.user_profile?.role === "admin"
 
-  function renderCards(members: TeamMember[]) {
-    return (
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {members.map((member) => (
-          <li key={member.user_id}>
-            <TeamMemberCard
-              member={member}
-              canManage={isAdmin}
-              onEdit={() => openEdit(member)}
-              onToggleActive={() => toggleActive(member)}
-            />
-          </li>
-        ))}
-      </ul>
-    )
-  }
+  const active = (team ?? []).filter((member) => member.is_active)
+  const inactive = (team ?? []).filter((member) => !member.is_active)
+
+  // Agents need the full width for their listings; managers fit two in a row
+  const listStyle = role === "agent" ? "" : "grid gap-x-10 md:grid-cols-2"
+
+  const renderMember = (member: TeamMember) => (
+    <TeamMemberRow key={member.user_id} member={member} canEdit={isAdmin} />
+  )
 
   return (
-    <div className="min-w-0 space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <PageHeader
-          title={title}
-          subText="Who is on the team and what they are working on"
-          count={team?.length ?? 0}
-          isLoading={isLoading}
-        />
+    <>
+      <PageTitle title={title} />
 
+      {isAdmin && (
+        <CreateButton
+          label={`Add ${one}`}
+          title={role === "agent" ? "Add an agent" : "Add a manager"}
+          description="They sign in with the email and password you set here."
+        >
+          {(onClose) => <TeamMemberCreateForm role={role} onClose={onClose} />}
+        </CreateButton>
+      )}
+
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
+        <h1>
+          {team
+            ? `${numberWord(active.length)} ${active.length === 1 ? one : many} on the team`
+            : title}
+        </h1>
+
+        {/* Managers are for admins only, so a manager sees no tabs */}
         {isAdmin && (
-          <CreateButton
-            label={`Add ${role}`}
-            title={`Add ${role === "agent" ? "an agent" : "a manager"}`}
-            description="They sign in with the email and temporary password you set here."
-          >
-            {(onClose) => (
-              <TeamMemberCreateForm role={role} onClose={onClose} />
-            )}
-          </CreateButton>
+          <nav aria-label="Team" className="flex gap-6">
+            <NavLink to="/agents" className="tab">
+              Agents
+            </NavLink>
+            <NavLink to="/managers" className="tab">
+              Managers
+            </NavLink>
+          </nav>
         )}
       </div>
 
-      {/* Managers are for admins only, so a manager sees no tabs */}
-      {isAdmin && (
-        <nav aria-label="Team" className="flex gap-6">
-          <NavLink to="/agents" className="tab">
-            Agents
-          </NavLink>
-          <NavLink to="/managers" className="tab">
-            Managers
-          </NavLink>
-        </nav>
-      )}
+      <div className="mt-6 lg:mt-9">
+        <DataRenderer
+          data={team}
+          isLoading={isLoading}
+          error={error}
+          onRetry={() => refetch()}
+          loading={<Skeleton className="h-96" />}
+          empty={empty}
+          render={() => (
+            <>
+              <ul className={listStyle}>{active.map(renderMember)}</ul>
 
-      <DataRenderer
-        data={team}
-        isLoading={isLoading}
-        error={error}
-        onRetry={() => refetch()}
-        loading={<TeamSkeleton />}
-        empty={empty}
-        render={() => (
-          <div className="space-y-8">
-            {active.length > 0 && renderCards(active)}
-
-            {inactive.length > 0 && (
-              <section className="space-y-3">
-                <h2 className="text-sm font-medium text-muted-foreground">
-                  Deactivated · {inactive.length}
-                </h2>
-                {renderCards(inactive)}
-              </section>
-            )}
-          </div>
-        )}
-      />
-
-      <FormSheet
-        open={Boolean(editTarget)}
-        onOpenChange={(open) => !open && closeEdit()}
-        title="Edit details"
-        description="Name, phone and specialization."
-      >
-        {/* Mounts a fresh form per member: useForm reads defaultValues once */}
-        {editTarget && (
-          <TeamMemberEditForm member={editTarget} onClose={closeEdit} />
-        )}
-      </FormSheet>
-    </div>
+              {inactive.length > 0 && (
+                <section className="mt-12">
+                  <h2 className="mb-4 text-[28px] leading-tight">No access</h2>
+                  <ul className={listStyle}>{inactive.map(renderMember)}</ul>
+                </section>
+              )}
+            </>
+          )}
+        />
+      </div>
+    </>
   )
 }

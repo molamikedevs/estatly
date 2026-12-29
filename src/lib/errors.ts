@@ -33,7 +33,7 @@ export class ForbiddenError extends RequestError {
   }
 }
 
-export class NotFoundError extends RequestError {
+class NotFoundError extends RequestError {
   constructor(resource = "Item") {
     super(404, `${resource} not found`)
     this.name = "NotFoundError"

@@ -7,7 +7,12 @@ import {
   type CreateTeamMemberValues,
   type TeamMemberFormValues,
 } from "@/lib/validation"
-import type { CreatableRole, TeamMember, UserProfile } from "@/types/database"
+import type {
+  CreatableRole,
+  HomePreview,
+  TeamMember,
+  UserProfile,
+} from "@/types/database"
 
 // Admin creates a team member, then activates them with their role.
 // signUp runs in the browser, so the admin's session is swapped out and back
@@ -63,7 +68,7 @@ export async function getTeamApi(role: CreatableRole): Promise<TeamMember[]> {
     .from("user_profiles")
     .select(
       `*,
-       listings:properties!properties_agent_id_user_profiles_fkey(count),
+       listings:properties!properties_agent_id_user_profiles_fkey(id, title, main_image),
        clients:clients!clients_assigned_agent_id_user_profiles_fkey(count),
        viewings:viewings!viewings_agent_id_user_profiles_fkey(count)`
     )
@@ -73,19 +78,20 @@ export async function getTeamApi(role: CreatableRole): Promise<TeamMember[]> {
     .eq("viewings.status", "scheduled")
     .gte("viewings.scheduled_at", new Date().toISOString())
     .order("full_name")
+    // Newest listings first
+    .order("created_at", { referencedTable: "listings", ascending: false })
 
   if (error) throw toRequestError(error, "Team")
 
   // Without database types, Supabase guesses joins are arrays; counts come back as [{ count }]
   const rows = (data ?? []) as unknown as (UserProfile & {
-    listings: { count: number }[]
+    listings: HomePreview[]
     clients: { count: number }[]
     viewings: { count: number }[]
   })[]
 
-  return rows.map(({ listings, clients, viewings, ...profile }) => ({
+  return rows.map(({ clients, viewings, ...profile }) => ({
     ...profile,
-    listing_count: listings[0]?.count ?? 0,
     active_client_count: clients[0]?.count ?? 0,
     upcoming_viewing_count: viewings[0]?.count ?? 0,
   }))
