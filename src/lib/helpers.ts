@@ -68,6 +68,17 @@ export function getClientLabel(viewing: {
   return "No client"
 }
 
+// RLS hides other people's profiles from agents: the listing has an agent,
+// but the name does not arrive. That is not the same as having no agent
+export function getAgentLabel(property: {
+  agent?: { full_name: string } | null
+  agent_id: string | null
+}) {
+  if (property.agent) return property.agent.full_name
+  if (property.agent_id) return "Another agent"
+  return "No agent"
+}
+
 function formatBudgetShort(amount: number) {
   if (amount >= 1_000_000) {
     return `${(amount / 1_000_000).toFixed(amount % 1_000_000 === 0 ? 0 : 1)}M`

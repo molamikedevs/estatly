@@ -62,11 +62,11 @@ PostgreSQL Row Level Security.
 
 ## Development
 
-\`\`\`bash
+```bash
 pnpm install
 cp .env.example .env.local # then add your Supabase credentials
 pnpm run dev
-\`\`\`
+```
 
 ## Author
 

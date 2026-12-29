@@ -1,45 +1,55 @@
 import { Input } from "@/components/ui/input"
-import { useDebounce } from "@/hooks/useDebounce"
 import { SEARCH_DEBOUNCE_MS } from "@/lib/constants"
 import { Search } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 
 export default function SearchInput({ placeholder }: { placeholder: string }) {
   const [searchParams, setSearchParams] = useSearchParams()
+  const urlSearch = searchParams.get("search") ?? ""
 
-  const [value, setValue] = useState(searchParams.get("search") ?? "")
-  const debounced = useDebounce(value, SEARCH_DEBOUNCE_MS)
+  // The URL is the real state. draft only holds text that is still being
+  // typed; it is null the rest of the time, so the box shows the URL and
+  // "Clear filters" and the Back button both work.
+  const [draft, setDraft] = useState<string | null>(null)
+  const timer = useRef<number | undefined>(undefined)
 
-  useEffect(() => {
+  // The URL has caught up with the typing, so the draft is finished
+  if (draft !== null && draft === urlSearch) setDraft(null)
+
+  // Leaving the page cancels a search that is still waiting
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  function applySearch(text: string) {
     setSearchParams(
       (prev) => {
-        const params = new URLSearchParams(prev)
-        const current = params.get("search") ?? ""
-
-        // Same search as the URL already has: keep the current page
-        if (debounced === current) return params
-
-        if (debounced) {
-          params.set("search", debounced)
-        } else {
-          params.delete("search")
-        }
-        params.set("page", "1")
-
-        return params
+        const next = new URLSearchParams(prev)
+        if (text) next.set("search", text)
+        else next.delete("search")
+        next.set("page", "1")
+        return next
       },
       { replace: true }
     )
-  }, [debounced, setSearchParams])
+  }
+
+  // Debounce: wait until the typing stops, then search once
+  function handleChange(text: string) {
+    setDraft(text)
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(
+      () => applySearch(text),
+      SEARCH_DEBOUNCE_MS
+    )
+  }
 
   return (
     <div className="relative w-full max-w-md">
       <Search className="icon-class" />
       <Input
         type="search"
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
+        value={draft ?? urlSearch}
+        onChange={(e) => handleChange(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
         enterKeyHint="search"

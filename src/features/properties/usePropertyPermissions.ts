@@ -18,11 +18,13 @@ export function usePropertyPermissions(property: Property) {
 
   // Agents edit only their own listings; managers and admins edit any
   const isOwner = property.agent_id === user?.id
+  const canEdit = can.editAnyProperty(role) || (role === "agent" && isOwner)
 
   return {
-    canEdit: can.editAnyProperty(role) || (role === "agent" && isOwner),
+    canEdit,
     canPublish: can.publishProperty(role),
-    canSetSaleStatus: can.setSaleStatus(role),
+    // A status change is an edit too, so it needs the same access
+    canSetSaleStatus: canEdit && can.setSaleStatus(role),
     canDelete: can.deleteProperty(role),
   }
 }

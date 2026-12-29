@@ -14,10 +14,10 @@ export const can = {
   // RLS: admin only
   deleteProperty: (role: UserRole) => role === "admin",
 
-  // UI only: RLS lets agents update their own listing, status included.
+  // The protect_listing_status trigger enforces this (sql/04-access-rules.sql)
   publishProperty: (role: UserRole) => ["admin", "manager"].includes(role),
 
-  // Agents can set sale statuses (offer, sold, rented) on their own listings
+  // Offer, sold, rented. usePropertyPermissions limits agents to their own listings
   setSaleStatus: (role: UserRole) =>
     ["admin", "manager", "agent"].includes(role),
   // Clients

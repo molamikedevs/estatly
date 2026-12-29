@@ -118,6 +118,13 @@ const numberText = (message: string) =>
     .min(1, message)
     .refine((v) => !Number.isNaN(Number(v)) && Number(v) > 0, message)
 
+// Studios, offices and land can have 0 rooms, but never 2.5
+const wholeNumberText = (message: string) =>
+  z
+    .string()
+    .min(1, message)
+    .refine((v) => Number.isInteger(Number(v)) && Number(v) >= 0, message)
+
 // No status: new listings always start as pending-approval (set by the API)
 // and the status only changes through its own action
 export const propertyFormSchema = z.object({
@@ -149,8 +156,8 @@ export const propertyFormSchema = z.object({
   ),
 
   price: numberText("Enter a valid price"),
-  bedrooms: numberText("Enter the number of bedrooms"),
-  bathrooms: numberText("Enter the number of bathrooms"),
+  bedrooms: wholeNumberText("Enter a whole number, 0 for a studio"),
+  bathrooms: wholeNumberText("Enter a whole number, 0 or more"),
   size_sqm: numberText("Enter a valid size"),
 
   // The year picker stores an ISO date; empty means not set

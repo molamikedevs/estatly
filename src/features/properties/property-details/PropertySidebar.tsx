@@ -1,6 +1,6 @@
 import UserAvatar from "@/components/common/UserAvatar"
 import { Button } from "@/components/ui/button"
-import { formatAmount, formatDate } from "@/lib/helpers"
+import { formatAmount, formatDate, getAgentLabel } from "@/lib/helpers"
 import type { Property } from "@/types/database"
 import { Mail } from "lucide-react"
 import PropertyPrice from "../PropertyPrice"
@@ -17,7 +17,7 @@ export default function PropertySidebar({
 }: PropertySidebarProps) {
   const isRent = property.listing_type === "rent"
   const agent = property.agent
-  const agentName = agent?.full_name || "Unassigned agent"
+  const agentName = getAgentLabel(property)
   const views = property.views_count ?? 0
   const mailto = agent?.email
     ? `mailto:${agent.email}?subject=${encodeURIComponent(property.title)}`
@@ -63,7 +63,9 @@ export default function PropertySidebar({
           </Button>
         ) : (
           <p className="mt-4 text-center text-sm text-muted-foreground">
-            No agent is assigned to this listing yet.
+            {property.agent_id
+              ? "Ask your manager for this agent's contact details."
+              : "No agent is assigned to this listing yet."}
           </p>
         )}
 
