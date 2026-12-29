@@ -14,7 +14,7 @@ export default function PropertyPrice({
   return (
     <p
       className={cn(
-        "tabular font-bold tracking-tight text-foreground",
+        "font-bold tracking-tight text-foreground tabular-nums",
         className
       )}
     >

@@ -4,7 +4,9 @@ import { Search } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 
-export default function SearchInput({ placeholder }: { placeholder: string }) {
+const PLACEHOLDER = "Search by property title or city"
+
+export default function SearchInput() {
   const [searchParams, setSearchParams] = useSearchParams()
   const urlSearch = searchParams.get("search") ?? ""
 
@@ -50,8 +52,8 @@ export default function SearchInput({ placeholder }: { placeholder: string }) {
         type="search"
         value={draft ?? urlSearch}
         onChange={(e) => handleChange(e.target.value)}
-        placeholder={placeholder}
-        aria-label={placeholder}
+        placeholder={PLACEHOLDER}
+        aria-label={PLACEHOLDER}
         enterKeyHint="search"
         className="h-10 bg-muted/50 pl-9"
       />

@@ -23,7 +23,7 @@ export default function SaveBar({
           Discard
         </Button>
         <Button type="submit" disabled={isPending} className="gap-2">
-          {isPending && <SpinnerMini size="sm" />}
+          {isPending && <SpinnerMini />}
           {isPending ? "Saving…" : "Save changes"}
         </Button>
       </div>

@@ -114,7 +114,7 @@ export default function AppSidebar() {
       <SidebarFooter className="border-t border-sidebar-border p-3">
         <SidebarMenu>
           <SidebarMenuItem onClick={close}>
-            <ProfileLink inSidebar />
+            <ProfileLink />
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>

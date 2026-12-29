@@ -8,7 +8,7 @@ export default function FormSection({
   children: React.ReactNode
 }) {
   return (
-    <section className="rounded-2xl border bg-card p-6 shadow-card">
+    <section className="rounded-2xl border bg-card p-6">
       <div className="mb-5">
         <h3 className="text-base font-semibold">{title}</h3>
         <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>

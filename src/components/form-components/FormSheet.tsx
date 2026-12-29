@@ -11,7 +11,7 @@ import type { ReactNode } from "react"
 type FormSheetSize = "sm" | "md" | "lg"
 
 /**
- * Width presets — kept as a small named set so call sites don't pass
+ * Width presets, kept as a small named set so call sites don't pass
  * raw Tailwind classes. Add a new key here if a future sheet needs
  * a different width.
  */
@@ -27,7 +27,6 @@ interface FormSheetProps {
   title: string
   description?: string
   size?: FormSheetSize
-  className?: string
   children: ReactNode
 }
 
@@ -42,18 +41,13 @@ export default function FormSheet({
   title,
   description,
   size = "sm",
-  className,
   children,
 }: FormSheetProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className={cn(
-          "flex w-full flex-col gap-0 p-0",
-          sizeClasses[size],
-          className
-        )}
+        className={cn("flex w-full flex-col gap-0 p-0", sizeClasses[size])}
       >
         <SheetHeader className="border-b px-6 py-5">
           <SheetTitle className="text-lg">{title}</SheetTitle>

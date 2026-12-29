@@ -5,14 +5,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field"
 import type { ControlledFieldProps } from "@/types/global"
-import type { ReactNode } from "react"
-import {
-  Controller,
-  type ControllerFieldState,
-  type ControllerRenderProps,
-  type FieldValues,
-  type Path,
-} from "react-hook-form"
+import { Controller, type FieldValues } from "react-hook-form"
 import FieldLabelText from "./FieldLabelText"
 
 /**
@@ -67,9 +60,3 @@ export default function ControlledField<T extends FieldValues>({
     />
   )
 }
-
-/** Re-exported for convenience when typing a children render-prop. */
-export type ControlledFieldRender<T extends FieldValues> = (
-  field: ControllerRenderProps<T, Path<T>>,
-  fieldState: ControllerFieldState
-) => ReactNode

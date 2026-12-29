@@ -109,7 +109,7 @@ export default function PropertyGallery({
             </button>
             <span
               aria-live="polite"
-              className="tabular absolute right-3 bottom-3 rounded-full bg-black/55 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm"
+              className="absolute right-3 bottom-3 rounded-full bg-black/55 px-2.5 py-1 text-xs font-medium text-white tabular-nums backdrop-blur-sm"
             >
               {index + 1} / {valid.length}
             </span>

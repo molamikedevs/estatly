@@ -5,11 +5,7 @@ import { ChevronRight } from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
 import { collapsedButton, hideWhenCollapsed } from "./AppSidebar"
 
-export default function ProfileLink({
-  inSidebar = false,
-}: {
-  inSidebar?: boolean
-}) {
+export default function ProfileLink() {
   const { user } = useUser()
   const { pathname } = useLocation()
 
@@ -17,23 +13,6 @@ export default function ProfileLink({
 
   const name = user.user_profile?.full_name || user.email || "User"
   const role = user.user_profile?.role
-
-  const avatar = (
-    <UserAvatar name={name} src={user.user_profile?.avatar} size="sm" />
-  )
-
-  // Phone header: just the avatar
-  if (!inSidebar) {
-    return (
-      <Link
-        to="/profile"
-        aria-label="Your profile"
-        className="flex rounded-full transition-transform duration-150 active:scale-95"
-      >
-        {avatar}
-      </Link>
-    )
-  }
 
   // Sidebar footer: avatar, name and role. Collapsed: avatar only.
   return (
@@ -45,7 +24,7 @@ export default function ProfileLink({
       className={`h-12 gap-3 ${collapsedButton}`}
     >
       <Link to="/profile">
-        {avatar}
+        <UserAvatar name={name} src={user.user_profile?.avatar} size="sm" />
         <span
           className={`grid flex-1 text-left leading-tight ${hideWhenCollapsed}`}
         >

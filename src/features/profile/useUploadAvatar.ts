@@ -1,7 +1,7 @@
 import { uploadAvatarApi } from "@/api/apiProfile"
 import { useUser } from "@/hooks/useUser"
 import { IMAGE_TYPES, MAX_IMAGE_SIZE } from "@/lib/constants"
-import { refreshPeople } from "@/lib/refreshPeople"
+import { refreshPeople } from "@/lib/helpers"
 import { resizeImage } from "@/lib/resizeImage"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"

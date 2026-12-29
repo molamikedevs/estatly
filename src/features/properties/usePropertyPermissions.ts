@@ -11,7 +11,6 @@ export function usePropertyPermissions(property: Property) {
     return {
       canEdit: false,
       canPublish: false,
-      canSetSaleStatus: false,
       canDelete: false,
     }
   }
@@ -23,8 +22,6 @@ export function usePropertyPermissions(property: Property) {
   return {
     canEdit,
     canPublish: can.publishProperty(role),
-    // A status change is an edit too, so it needs the same access
-    canSetSaleStatus: canEdit && can.setSaleStatus(role),
     canDelete: can.deleteProperty(role),
   }
 }

@@ -1,4 +1,4 @@
-import Spinner from "@/components/common/SpinnerMini"
+import SpinnerMini from "@/components/common/SpinnerMini"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,7 +19,6 @@ interface ConfirmDeleteProps {
   title?: string
   description?: string
   resourceName?: string
-  confirmLabel?: string
 }
 
 export default function ConfirmDelete({
@@ -30,7 +29,6 @@ export default function ConfirmDelete({
   title,
   description,
   resourceName,
-  confirmLabel = "Delete",
 }: ConfirmDeleteProps) {
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
@@ -61,11 +59,11 @@ export default function ConfirmDelete({
           >
             {isPending ? (
               <>
-                <Spinner size="sm" />
+                <SpinnerMini />
                 Deleting…
               </>
             ) : (
-              confirmLabel
+              "Delete"
             )}
           </AlertDialogAction>
         </AlertDialogFooter>

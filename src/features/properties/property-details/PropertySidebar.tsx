@@ -25,7 +25,7 @@ export default function PropertySidebar({
 
   return (
     <aside className="lg:sticky lg:top-24 lg:self-start">
-      <div className="rounded-2xl border bg-card p-6 shadow-card">
+      <div className="rounded-2xl border bg-card p-6">
         <p className="text-sm text-muted-foreground">
           {isRent ? "Yearly rent" : "Asking price"}
         </p>
@@ -34,7 +34,7 @@ export default function PropertySidebar({
         {commission && (
           <p className="mt-2 text-sm text-muted-foreground">
             Est. agency commission{" "}
-            <span className="tabular font-medium text-foreground">
+            <span className="font-medium text-foreground tabular-nums">
               {formatAmount(commission.amount)}
             </span>{" "}
             ({commission.rate}%)
@@ -71,7 +71,7 @@ export default function PropertySidebar({
 
         <p className="mt-5 text-xs text-muted-foreground">
           Listed {formatDate(property.created_at)}. Viewed{" "}
-          <span className="tabular">{views}</span>{" "}
+          <span className="tabular-nums">{views}</span>{" "}
           {views === 1 ? "time" : "times"}.
         </p>
       </div>

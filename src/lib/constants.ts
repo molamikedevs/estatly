@@ -11,12 +11,6 @@ export const MAX_IMAGE_SIZE = 25 * 1024 * 1024
 export const SKELETON_KEYS = ["a", "b", "c", "d", "e", "f", "g", "h"]
 export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"]
 
-// Pages that show the search box in the header
-export const SEARCH_PLACEHOLDERS: Record<string, string> = {
-  "/properties": "Search by property title or city",
-  "/viewings": "Search by property title or city",
-}
-
 export const propertyTypes = [
   { value: "apartment", label: "Apartment" },
   { value: "villa", label: "Villa" },

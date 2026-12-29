@@ -1,4 +1,4 @@
-import Spinner from "@/components/common/SpinnerMini"
+import SpinnerMini from "@/components/common/SpinnerMini"
 import { Button } from "@/components/ui/button"
 
 interface FormFooterProps {
@@ -34,7 +34,7 @@ export function FormFooter({
       >
         {isSubmitting ? (
           <>
-            <Spinner size="sm" />
+            <SpinnerMini />
             {submittingLabel}
           </>
         ) : (

@@ -12,19 +12,13 @@ export default function ThemeSwitch({
   variant = "ghost",
   className,
 }: ThemeSwitchProps) {
-  const { theme, setTheme } = useTheme()
-  const isDark =
-    theme === "dark" ||
-    (theme === "system" &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches)
-
-  const toggle = () => setTheme(isDark ? "light" : "dark")
+  const { isDark, toggleTheme } = useTheme()
 
   return (
     <Button
       variant={variant}
       size="icon"
-      onClick={toggle}
+      onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       className={cn("relative cursor-pointer", className)}
     >

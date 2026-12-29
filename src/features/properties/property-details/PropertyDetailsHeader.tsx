@@ -76,7 +76,7 @@ export default function PropertyDetailsHeader({
         <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
           <span className="flex items-center gap-1.5">
             <Eye className="h-3.5 w-3.5" />
-            <span className="tabular">{views}</span>{" "}
+            <span className="tabular-nums">{views}</span>{" "}
             {views === 1 ? "view" : "views"}
           </span>
           <span className="flex items-center gap-1.5">
@@ -97,7 +97,9 @@ export default function PropertyDetailsHeader({
               <Icon aria-hidden className="h-3.5 w-3.5" />
               {label}
             </dt>
-            <dd className="tabular mt-1 text-base font-semibold">{value}</dd>
+            <dd className="mt-1 text-base font-semibold tabular-nums">
+              {value}
+            </dd>
           </div>
         ))}
       </dl>

@@ -15,7 +15,7 @@ export async function resizeImage(
   try {
     const img = await loadImage(objectUrl)
 
-    // Scale down only — never upscale a small image.
+    // Scale down only, never upscale a small image.
     const scale = Math.min(1, maxSize / Math.max(img.width, img.height))
     const width = Math.round(img.width * scale)
     const height = Math.round(img.height * scale)
@@ -25,13 +25,13 @@ export async function resizeImage(
     canvas.height = height
 
     const ctx = canvas.getContext("2d")
-    if (!ctx) return file // canvas unavailable — fall back to original
+    if (!ctx) return file // canvas unavailable: fall back to original
     ctx.drawImage(img, 0, 0, width, height)
 
     const blob = await new Promise<Blob | null>((resolve) =>
       canvas.toBlob(resolve, type, quality)
     )
-    if (!blob) return file // encoding failed — fall back to original
+    if (!blob) return file // encoding failed: fall back to original
 
     const ext = type.split("/")[1] ?? "webp"
     const name = file.name.replace(/\.[^.]+$/, "") + `.${ext}`

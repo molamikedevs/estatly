@@ -1,5 +1,4 @@
 import BrandMark from "@/components/common/BrandMark"
-import Heading from "@/components/common/Heading"
 import { Button } from "@/components/ui/button"
 import { getErrorMessage } from "@/lib/errors"
 import type { FallbackProps } from "react-error-boundary"
@@ -17,9 +16,9 @@ export default function ErrorFallback({
       <div className="w-full max-w-md text-center">
         <BrandMark className="mx-auto size-12" />
 
-        <Heading as="h1" className="mt-6 text-2xl">
+        <h1 className="mt-6 text-2xl font-bold tracking-tight">
           Something went wrong
-        </Heading>
+        </h1>
         <p className="mt-2 text-muted-foreground">
           This page could not load. Try again, or go back to the dashboard.
         </p>
