@@ -1,5 +1,8 @@
+import { DUBAI } from "@/lib/time-zone"
+
 export function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", {
+    timeZone: DUBAI,
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -8,6 +11,7 @@ export function formatDate(iso: string) {
 
 export function formatDateTime(iso: string) {
   return new Date(iso).toLocaleString("en-US", {
+    timeZone: DUBAI,
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -45,6 +49,7 @@ export function formatSize(sqm: number) {
 
 export function formatViewingDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", {
+    timeZone: DUBAI,
     month: "short",
     day: "numeric",
   })
@@ -52,6 +57,7 @@ export function formatViewingDate(iso: string) {
 
 export function formatViewingTime(iso: string) {
   return new Date(iso).toLocaleTimeString("en-US", {
+    timeZone: DUBAI,
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
