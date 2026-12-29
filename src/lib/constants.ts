@@ -38,37 +38,29 @@ export const viewingStatusOptions: { value: ViewingStatus; label: string }[] = [
 // A viewing can be moved if it has not happened yet, or the client did not come
 export const RESCHEDULABLE_STATUSES: ViewingStatus[] = ["scheduled", "no-show"]
 
-// Pipeline order and colors: the clients board and the dashboard chart
+// Pipeline order and colors: the clients board and the Today page
 export const CLIENT_STAGES: {
   status: ClientStatus
   label: string
   color: string
 }[] = [
   { status: "active", label: "Active", color: "var(--primary)" },
-  { status: "closed-won", label: "Closed, won", color: "var(--success)" },
-  { status: "closed-lost", label: "Closed, lost", color: "var(--destructive)" },
+  { status: "closed-won", label: "Won", color: "var(--success)" },
+  { status: "closed-lost", label: "Lost", color: "var(--destructive)" },
   { status: "inactive", label: "Inactive", color: "var(--muted-foreground)" },
 ]
 
+// In the order they show on the Today page
 export const PROPERTY_STATUS_LABELS: Record<PropertyStatus, string> = {
-  "pending-approval": "Waiting for approval",
   published: "Published",
+  "pending-approval": "Waiting for approval",
   "under-offer": "Under offer",
-  rented: "Rented",
   sold: "Sold",
+  rented: "Rented",
 }
 
 // Clients can only visit listings that are live
 export const BOOKABLE_STATUSES: PropertyStatus[] = ["published", "under-offer"]
-
-// Listing lifecycle order and colors: the dashboard chart
-export const PROPERTY_STATUSES = (
-  Object.keys(PROPERTY_STATUS_LABELS) as PropertyStatus[]
-).map((status) => ({
-  status,
-  label: PROPERTY_STATUS_LABELS[status],
-  color: "var(--foreground)",
-}))
 
 // Viewing lengths in minutes, as strings for select fields
 export const DURATIONS = ["15", "30", "45", "60", "90"] as const

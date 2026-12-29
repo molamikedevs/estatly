@@ -1,20 +1,14 @@
 import ErrorMessage from "@/components/common/ErrorMessage"
-import PageHeader from "@/components/common/PageHeader"
-import { CLIENT_STAGES, PROPERTY_STATUSES } from "@/lib/constants"
-import { EMPTY_CLIENTS_BY_STAGE, EMPTY_LISTINGS_BY_STATUS } from "@/lib/states"
-import { Link } from "react-router-dom"
+import PageTitle from "@/components/common/PageTitle"
+import { CLIENT_STAGES, PROPERTY_STATUS_LABELS } from "@/lib/constants"
+import CountList from "./CountList"
 import DashboardSkeleton from "./DashboardSkeleton"
-import Panel from "./Panel"
-import PendingList from "./PendingList"
-import StatStrip from "./StatStrip"
-import StatusBars from "./StatusBars"
+import NextViewings from "./NextViewings"
+import PendingHomes from "./PendingHomes"
 import { useDashboard } from "./useDashboard"
-import ViewingList from "./ViewingList"
 
-const viewAllLink = (
-  <Link to="/viewings" className="shrink-0 text-link">
-    View all
-  </Link>
+const LISTING_ROWS = Object.entries(PROPERTY_STATUS_LABELS).map(
+  ([status, label]) => ({ status, label })
 )
 
 export default function DashboardLayout() {
@@ -22,79 +16,38 @@ export default function DashboardLayout() {
   const isAgent = role === "agent"
 
   return (
-    <div className="min-w-0 space-y-6">
-      <PageHeader
-        title="Today"
-        subText={
-          isAgent ? "Your listings, clients and viewings" : "Agency overview"
-        }
-      />
+    <>
+      <PageTitle title="Today" />
 
-      {isLoading && <DashboardSkeleton isAgent={isAgent} />}
-
+      {isLoading && <DashboardSkeleton />}
       {error && <ErrorMessage error={error} onRetry={() => refetch()} />}
 
       {dashboard && (
-        <>
-          {/* 1. What needs action first */}
-          {isAgent ? (
-            <Panel title="Your viewings" action={viewAllLink}>
-              <ViewingList viewings={dashboard.upcoming} />
-            </Panel>
-          ) : (
-            // minmax(0, …): columns may shrink below their longest text
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-              <Panel
-                title="Waiting for approval"
-                count={dashboard.pending.length}
-              >
-                <PendingList properties={dashboard.pending} />
-              </Panel>
-              <Panel title="Next viewings" action={viewAllLink}>
-                <ViewingList viewings={dashboard.upcoming} />
-              </Panel>
-            </div>
+        <div className="space-y-10 lg:space-y-13">
+          <NextViewings viewings={dashboard.upcoming} isAgent={isAgent} />
+
+          {/* Agents can't approve listings, so they don't get this part */}
+          {!isAgent && (
+            <PendingHomes
+              homes={dashboard.pending}
+              listingCount={dashboard.listingCount}
+            />
           )}
 
-          {/* 2. Context numbers, kept small */}
-          <StatStrip
-            items={[
-              isAgent
-                ? { label: "Your listings", value: dashboard.stats.listings }
-                : { label: "Published", value: dashboard.stats.published },
-              { label: "Under offer", value: dashboard.stats.underOffer },
-              { label: "Active clients", value: dashboard.stats.activeClients },
-              {
-                label: "Viewings, next 7 days",
-                value: dashboard.stats.viewingsNextWeek,
-              },
-            ]}
-          />
-
-          {/* 3. Breakdown */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <Panel
-              title={isAgent ? "Your listings by status" : "Listings by status"}
-              count={dashboard.stats.listings}
-            >
-              <StatusBars
-                config={PROPERTY_STATUSES}
-                counts={dashboard.propertyCounts}
-                empty={EMPTY_LISTINGS_BY_STATUS}
-              />
-            </Panel>
-            <Panel
-              title={isAgent ? "Your clients by stage" : "Clients by stage"}
-            >
-              <StatusBars
-                config={CLIENT_STAGES}
-                counts={dashboard.clientCounts}
-                empty={EMPTY_CLIENTS_BY_STAGE}
-              />
-            </Panel>
+          <div className="grid gap-x-16 gap-y-10 sm:grid-cols-2">
+            <CountList
+              title={isAgent ? "Your listings" : "Listings"}
+              rows={LISTING_ROWS}
+              counts={dashboard.listingsByStatus}
+            />
+            <CountList
+              title={isAgent ? "Your clients" : "Clients"}
+              rows={CLIENT_STAGES}
+              counts={dashboard.clientsByStatus}
+            />
           </div>
-        </>
+        </div>
       )}
-    </div>
+    </>
   )
 }

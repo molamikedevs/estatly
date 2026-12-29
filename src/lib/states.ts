@@ -9,31 +9,6 @@ export const DEFAULT_ERROR = {
   message: "Check your connection and try again.",
 }
 
-// ─── Dashboard ────────────────────────────────────────
-
-export const EMPTY_PENDING: EmptyState = {
-  title: "Nothing waiting",
-  message: "New listings from agents appear here for approval.",
-}
-
-export const EMPTY_UPCOMING_VIEWINGS: EmptyState = {
-  title: "No viewings scheduled",
-  message: "Upcoming viewings will appear here.",
-  button: { text: "Go to viewings", href: "/viewings" },
-}
-
-export const EMPTY_LISTINGS_BY_STATUS: EmptyState = {
-  title: "No listings yet",
-  message: "Listings will appear here once they are added.",
-  button: { text: "Go to properties", href: "/properties" },
-}
-
-export const EMPTY_CLIENTS_BY_STAGE: EmptyState = {
-  title: "No clients yet",
-  message: "Clients will appear here once they are added.",
-  button: { text: "Go to clients", href: "/clients" },
-}
-
 // ─── Viewings ─────────────────────────────────────────
 
 export const EMPTY_VIEWINGS: EmptyState = {
