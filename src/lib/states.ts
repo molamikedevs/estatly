@@ -12,13 +12,15 @@ export const DEFAULT_ERROR = {
 // ─── Viewings ─────────────────────────────────────────
 
 export const EMPTY_VIEWINGS: EmptyState = {
-  title: "No viewings yet",
+  title: "Nothing coming up",
   message: "Schedule a viewing to see it here.",
 }
 
 export const EMPTY_VIEWINGS_FILTERED: EmptyState = {
-  title: "No viewings match",
-  message: "Try another status or search, or choose All to clear the filter.",
+  title: "No viewings here",
+  message: "Try another tab or search.",
+  // The bare route drops the tab and the search
+  button: { text: "See what is coming up", href: "/viewings" },
 }
 
 // ─── Clients ──────────────────────────────────────────
@@ -26,11 +28,6 @@ export const EMPTY_VIEWINGS_FILTERED: EmptyState = {
 export const EMPTY_CLIENTS: EmptyState = {
   title: "No clients yet",
   message: "Add your first client to start your pipeline.",
-}
-
-export const EMPTY_STAGE: EmptyState = {
-  title: "No clients here",
-  message: "Move a client here from its menu.",
 }
 
 // ─── Properties ───────────────────────────────────────

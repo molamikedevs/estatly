@@ -25,16 +25,15 @@ export default function ClientForm({ client, onClose }: ClientFormProps) {
       noValidate
       className="flex flex-1 flex-col overflow-hidden"
     >
-      <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
+      <div className="flex-1 space-y-9 overflow-y-auto px-6 py-6">
         <section className="space-y-5">
-          <h3 className="text-sm font-medium">Contact</h3>
+          <h3 className="text-xl">Contact</h3>
           <TextField
             control={control}
             name="full_name"
             id="full_name"
             label="Full name"
             placeholder="Omar Al-Rashid"
-            required
           />
           <TextField
             control={control}
@@ -43,7 +42,6 @@ export default function ClientForm({ client, onClose }: ClientFormProps) {
             label="Email"
             type="email"
             placeholder="client@email.com"
-            required
           />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <TextField
@@ -66,8 +64,8 @@ export default function ClientForm({ client, onClose }: ClientFormProps) {
           </div>
         </section>
 
-        <section className="space-y-5 border-t pt-6">
-          <h3 className="text-sm font-medium">What they are looking for</h3>
+        <section className="space-y-5">
+          <h3 className="text-xl">What they are looking for</h3>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <TextField
               control={control}
@@ -101,7 +99,6 @@ export default function ClientForm({ client, onClose }: ClientFormProps) {
             control={control}
             name="preferred_locations"
             label="Areas"
-            description="Areas the client is interested in"
             placeholder="Add an area and press Enter"
           />
         </section>

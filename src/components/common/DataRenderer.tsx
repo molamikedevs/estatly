@@ -11,7 +11,6 @@ interface DataRendererProps<T> {
   error?: unknown
   loading?: ReactNode
   empty: EmptyState
-  compact?: boolean
   onRetry?: () => void
   render: (data: T[]) => ReactNode
 }
@@ -22,18 +21,17 @@ export default function DataRenderer<T>({
   error,
   loading,
   empty,
-  compact = false,
   onRetry,
   render,
 }: DataRendererProps<T>) {
   if (isLoading) return <>{loading}</>
 
   if (error) {
-    return <ErrorMessage error={error} onRetry={onRetry} compact={compact} />
+    return <ErrorMessage error={error} onRetry={onRetry} />
   }
 
   if (!data || data.length === 0) {
-    return <EmptyMessage empty={empty} compact={compact} />
+    return <EmptyMessage empty={empty} />
   }
 
   return <>{render(data)}</>

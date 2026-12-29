@@ -1,4 +1,5 @@
-import { Button } from "@/components/ui/button"
+import ConfirmDelete from "@/components/common/ConfirmDelete"
+import FormSheet from "@/components/form-components/FormSheet"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,76 +9,85 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { RESCHEDULABLE_STATUSES, viewingStatusOptions } from "@/lib/constants"
-import type { Viewing, ViewingStatus } from "@/types/database"
-import { CalendarClock, Check, MoreHorizontal, Trash2 } from "lucide-react"
+import type { Viewing } from "@/types/database"
+import { useState } from "react"
+import RescheduleForm from "./RescheduleForm"
+import { useDeleteViewing } from "./useDeleteViewing"
+import { useSetViewingStatus } from "./useSetViewingStatus"
 
-interface ViewingActionsProps {
-  viewing: Viewing
-  onStatusChange: (status: ViewingStatus) => void
-  onReschedule: () => void
-  onDelete: () => void
-}
+// The "Change" menu, with the form and the question that it opens
+export default function ViewingActions({ viewing }: { viewing: Viewing }) {
+  const { setStatus } = useSetViewingStatus()
+  const { deleteViewing, isPending: isDeleting } = useDeleteViewing()
+  const [moveOpen, setMoveOpen] = useState(false)
+  const [deleteOpen, setDeleteOpen] = useState(false)
 
-export default function ViewingActions({
-  viewing,
-  onStatusChange,
-  onReschedule,
-  onDelete,
-}: ViewingActionsProps) {
   // Same rules the API enforces: the menu hides what the query would refuse
-  const canReschedule = RESCHEDULABLE_STATUSES.includes(viewing.status)
+  const canMove = RESCHEDULABLE_STATUSES.includes(viewing.status)
   // Viewings that happened are records: they get a status, not a delete
   const canDelete = viewing.status === "scheduled"
+  const otherStatuses = viewingStatusOptions.filter(
+    (option) => option.value !== viewing.status
+  )
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          size="icon"
-          variant="ghost"
-          className="size-9 shrink-0 text-muted-foreground"
-          aria-label={`Actions for ${viewing.property?.title ?? "viewing"}`}
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          aria-label={`Change the viewing of ${viewing.property?.title}`}
+          className="text-link"
         >
-          <MoreHorizontal />
-        </Button>
-      </DropdownMenuTrigger>
+          Change
+        </DropdownMenuTrigger>
 
-      <DropdownMenuContent align="end" className="w-48">
-        {canReschedule && (
-          <>
-            <DropdownMenuItem onSelect={onReschedule}>
-              <CalendarClock />
-              Reschedule
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-          </>
-        )}
+        <DropdownMenuContent align="end" className="w-52">
+          {canMove && (
+            <>
+              <DropdownMenuItem onSelect={() => setMoveOpen(true)}>
+                Move to another time
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+            </>
+          )}
 
-        <DropdownMenuLabel>Set status</DropdownMenuLabel>
-        {viewingStatusOptions.map((option) => {
-          const isCurrent = option.value === viewing.status
-          return (
+          <DropdownMenuLabel>Set status</DropdownMenuLabel>
+          {otherStatuses.map(({ value, label }) => (
             <DropdownMenuItem
-              key={option.value}
-              disabled={isCurrent}
-              onSelect={() => onStatusChange(option.value)}
+              key={value}
+              onSelect={() => setStatus({ id: viewing.id, status: value })}
             >
-              {option.label}
-              {isCurrent && <Check className="ml-auto" />}
+              {label}
             </DropdownMenuItem>
-          )
-        })}
+          ))}
 
-        {canDelete && (
-          <>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem variant="destructive" onSelect={onDelete}>
-              <Trash2 />
-              Delete
-            </DropdownMenuItem>
-          </>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
+          {canDelete && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => setDeleteOpen(true)}>
+                Delete
+              </DropdownMenuItem>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <FormSheet
+        open={moveOpen}
+        onOpenChange={setMoveOpen}
+        title="Move viewing"
+        description="Pick a new date, time or duration."
+      >
+        <RescheduleForm viewing={viewing} onClose={() => setMoveOpen(false)} />
+      </FormSheet>
+
+      <ConfirmDelete
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
+        isPending={isDeleting}
+        title="Delete this viewing?"
+        description="Only for viewings added by mistake. This can't be undone."
+        onConfirm={() => deleteViewing(viewing.id)}
+      />
+    </>
   )
 }

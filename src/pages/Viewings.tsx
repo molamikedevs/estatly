@@ -1,5 +1,11 @@
-import ViewingsTable from "@/features/viewings/ViewingsTable"
+import ScheduleViewing from "@/features/viewings/ScheduleViewing"
+import ViewingsList from "@/features/viewings/ViewingsList"
 
 export default function Viewings() {
-  return <ViewingsTable />
+  return (
+    <>
+      <ViewingsList />
+      <ScheduleViewing />
+    </>
+  )
 }

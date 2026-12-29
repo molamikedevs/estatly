@@ -121,25 +121,6 @@ export type GalleryImage = {
 
 // ─── Viewings ─────────────────────────────────────────
 
-export interface ViewingProperty {
-  title: string
-  city: string
-  neighborhood: string
-  main_image: string | null
-}
-
-export interface ViewingClient {
-  full_name: string
-  email: string
-  phone: string | null
-}
-
-export interface ViewingAgent {
-  full_name: string
-  email: string
-  avatar: string | null
-}
-
 export interface Viewing {
   id: number
   created_at: string
@@ -151,9 +132,9 @@ export interface Viewing {
   status: ViewingStatus
   notes: string | null
   feedback: string | null
-  property: ViewingProperty | null
-  client: ViewingClient | null
-  agent: ViewingAgent | null
+  property: { title: string; city: string; main_image: string | null } | null
+  client: { full_name: string } | null
+  agent: { full_name: string } | null
 }
 
 // ─── Clients ──────────────────────────────────────────
@@ -196,23 +177,21 @@ export interface Settings {
 
 // ─── Queries ──────────────────────────────────────────
 
-export interface QueryParams<TFilter, TSort> {
-  filter: TFilter
-  sortBy: TSort
+export interface ViewingsQueryParams {
+  /** "upcoming" and "earlier" split at midnight today in Dubai */
+  tab: "upcoming" | "earlier" | ViewingStatus
   page: number
   pageSize: number
   search: string
 }
 
-export type ViewingsQueryParams = QueryParams<
-  ViewingStatus | "all",
-  "soonest" | "latest"
->
-
-export type PropertiesQueryParams = QueryParams<
-  ListingType | "all",
-  PropertySort | "newest"
->
+export interface PropertiesQueryParams {
+  filter: ListingType | "all"
+  sortBy: PropertySort
+  page: number
+  pageSize: number
+  search: string
+}
 
 // ─── Dashboard ────────────────────────────────────────
 

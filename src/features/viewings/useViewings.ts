@@ -10,10 +10,8 @@ export function useViewings() {
 
   // The URL is the state: shareable, survives a refresh, works with Back
   const params: ViewingsQueryParams = {
-    filter: (searchParams.get("status") ??
-      "all") as ViewingsQueryParams["filter"],
-    sortBy: (searchParams.get("sortBy") ??
-      "latest") as ViewingsQueryParams["sortBy"],
+    tab: (searchParams.get("status") ??
+      "upcoming") as ViewingsQueryParams["tab"],
     page: Number(searchParams.get("page")) || 1,
     search: searchParams.get("search")?.trim() ?? "",
     pageSize: PAGE_SIZE,
@@ -34,6 +32,7 @@ export function useViewings() {
     isLoading,
     error,
     refetch,
-    isFiltered: params.filter !== "all" || params.search !== "",
+    // The page as it opens: today first, no search
+    isDefault: params.tab === "upcoming" && params.page === 1 && !params.search,
   }
 }

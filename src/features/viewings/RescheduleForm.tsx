@@ -2,7 +2,7 @@ import DatePickerField from "@/components/common/DatePickerField"
 import { FormFooter } from "@/components/form-components/FormFooter"
 import SelectField from "@/components/form-components/SelectField"
 import { durationOptions } from "@/lib/constants"
-import { formatDateTime, getClientLabel } from "@/lib/helpers"
+import { formatViewingWhen, getClientLabel } from "@/lib/helpers"
 import {
   rescheduleFormSchema,
   type RescheduleFormValues,
@@ -47,13 +47,13 @@ export default function RescheduleForm({
     >
       <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6">
         {/* What is being moved, so the user does not lose context */}
-        <div className="rounded-lg bg-muted p-3 text-sm">
-          <p className="truncate font-medium">
+        <div className="bg-muted p-4">
+          <p className="font-medium">
             {viewing.property?.title ?? "Property removed"}
           </p>
-          <p className="truncate text-muted-foreground">
-            {getClientLabel(viewing)} · now{" "}
-            {formatDateTime(viewing.scheduled_at)}
+          <p className="text-muted-foreground">
+            {getClientLabel(viewing)}, now{" "}
+            {formatViewingWhen(viewing.scheduled_at)}
           </p>
         </div>
 
@@ -63,7 +63,6 @@ export default function RescheduleForm({
             name="scheduled_at"
             id="reschedule_at"
             label="New date and time"
-            required
           />
           <SelectField
             control={control}
@@ -72,7 +71,6 @@ export default function RescheduleForm({
             label="Duration"
             placeholder="Select duration"
             options={durationOptions}
-            required
           />
         </div>
       </div>
@@ -81,8 +79,8 @@ export default function RescheduleForm({
         canSave={!isPending}
         isSubmitting={isPending}
         onCancel={onClose}
-        submitLabel="Reschedule"
-        submittingLabel="Rescheduling…"
+        submitLabel="Move viewing"
+        submittingLabel="Moving…"
       />
     </form>
   )

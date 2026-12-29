@@ -41,7 +41,6 @@ export default function ForgotPasswordForm() {
         type="email"
         autoComplete="email"
         placeholder="you@agency.com"
-        required
       />
       <Button type="submit" size="lg" className="w-full" disabled={isPending}>
         {isPending ? "Sending…" : "Send reset link"}

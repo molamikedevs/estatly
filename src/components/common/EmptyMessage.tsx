@@ -3,18 +3,11 @@ import type { EmptyState } from "@/lib/states"
 import { Link } from "react-router-dom"
 import StateMessage from "./StateMessage"
 
-export default function EmptyMessage({
-  empty,
-  compact = false,
-}: {
-  empty: EmptyState
-  compact?: boolean
-}) {
+export default function EmptyMessage({ empty }: { empty: EmptyState }) {
   return (
     <StateMessage
       title={empty.title}
       message={empty.message}
-      compact={compact}
       action={
         empty.button && (
           <Button asChild variant="outline">

@@ -52,7 +52,6 @@ export default function TeamMemberEditForm({
           name="full_name"
           id="member-name"
           label="Full name"
-          required
         />
         <TextField
           control={control}

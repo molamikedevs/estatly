@@ -1,4 +1,4 @@
-import { propertyTypes } from "@/lib/constants"
+import { durationOptions, propertyTypes } from "@/lib/constants"
 import type { Property } from "@/types/database"
 import { tz } from "@date-fns/tz"
 import type { QueryClient } from "@tanstack/react-query"
@@ -17,17 +17,6 @@ export function formatDate(iso: string) {
     year: "numeric",
     month: "short",
     day: "numeric",
-  })
-}
-
-export function formatDateTime(iso: string) {
-  return new Date(iso).toLocaleString("en-US", {
-    timeZone: DUBAI,
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
   })
 }
 
@@ -77,14 +66,6 @@ export function formatSpecs(
     .join(", ")
 }
 
-export function formatViewingDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
-    timeZone: DUBAI,
-    month: "short",
-    day: "numeric",
-  })
-}
-
 export function formatViewingTime(iso: string) {
   return new Date(iso).toLocaleTimeString("en-US", {
     timeZone: DUBAI,
@@ -94,21 +75,34 @@ export function formatViewingTime(iso: string) {
   })
 }
 
+// The heading for a day: "Today", "Tomorrow", or "Friday"
+export function formatDayName(iso: string) {
+  const date = new Date(iso)
+  if (isToday(date, { in: inDubai })) return "Today"
+  if (isTomorrow(date, { in: inDubai })) return "Tomorrow"
+  return date.toLocaleDateString("en-US", { timeZone: DUBAI, weekday: "long" })
+}
+
 // "16:30" today, "Tomorrow at 10:00", or "Sat, Jan 2 at 11:00"
 export function formatViewingWhen(iso: string) {
-  const date = new Date(iso)
   const time = formatViewingTime(iso)
+  const name = formatDayName(iso)
+  if (name === "Today") return time
+  if (name === "Tomorrow") return `Tomorrow at ${time}`
 
-  if (isToday(date, { in: inDubai })) return time
-  if (isTomorrow(date, { in: inDubai })) return `Tomorrow at ${time}`
-
-  const day = date.toLocaleDateString("en-US", {
+  const day = new Date(iso).toLocaleDateString("en-US", {
     timeZone: DUBAI,
     weekday: "short",
     month: "short",
     day: "numeric",
   })
   return `${day} at ${time}`
+}
+
+// Minutes from the database: 45 → "45 minutes", 90 → "1.5 hours"
+export function formatDuration(minutes: number) {
+  const option = durationOptions.find((o) => o.value === String(minutes))
+  return option?.label ?? `${minutes} minutes`
 }
 
 // "Four homes", but "12 homes": small numbers read better as words

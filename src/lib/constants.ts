@@ -38,16 +38,16 @@ export const viewingStatusOptions: { value: ViewingStatus; label: string }[] = [
 // A viewing can be moved if it has not happened yet, or the client did not come
 export const RESCHEDULABLE_STATUSES: ViewingStatus[] = ["scheduled", "no-show"]
 
-// Pipeline order and colors: the clients board and the Today page
+// The columns on the Clients page, and the client list on the Today page
 export const CLIENT_STAGES: {
   status: ClientStatus
   label: string
-  color: string
+  text: string
 }[] = [
-  { status: "active", label: "Active", color: "var(--primary)" },
-  { status: "closed-won", label: "Won", color: "var(--success)" },
-  { status: "closed-lost", label: "Lost", color: "var(--destructive)" },
-  { status: "inactive", label: "Inactive", color: "var(--muted-foreground)" },
+  { status: "active", label: "Active", text: "Still looking" },
+  { status: "closed-won", label: "Won", text: "Bought or rented" },
+  { status: "closed-lost", label: "Lost", text: "Went elsewhere" },
+  { status: "inactive", label: "Inactive", text: "Paused for now" },
 ]
 
 // In the order they show on the Today page
@@ -80,8 +80,10 @@ export const durationOptions = DURATIONS.map((value) => ({
   label: DURATION_LABELS[value],
 }))
 
-// "latest" and "soonest" stay as URL values, so old links keep working
-export const viewingSortOptions = [
-  { value: "latest", label: "Date: newest first" },
-  { value: "soonest", label: "Date: oldest first" },
+// The tabs on the Viewings page. Each has one natural order
+export const VIEWING_TABS = [
+  { value: "upcoming", label: "Coming up" },
+  { value: "earlier", label: "Earlier" },
+  // "Scheduled" would show almost the same as "Coming up"
+  ...viewingStatusOptions.filter(({ value }) => value !== "scheduled"),
 ]

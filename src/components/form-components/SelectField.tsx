@@ -16,7 +16,6 @@ export default function SelectField<T extends FieldValues>({
   label,
   options,
   placeholder = "Select",
-  required,
   optional,
 }: SelectFieldProps<T>) {
   return (
@@ -25,7 +24,6 @@ export default function SelectField<T extends FieldValues>({
       name={name}
       id={id}
       label={label}
-      required={required}
       optional={optional}
     >
       {(field, fieldState) => (

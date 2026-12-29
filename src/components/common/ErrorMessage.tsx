@@ -6,18 +6,15 @@ import StateMessage from "./StateMessage"
 export default function ErrorMessage({
   error,
   onRetry,
-  compact = false,
 }: {
   error: unknown
   onRetry?: () => void
-  compact?: boolean
 }) {
   return (
     <div role="alert">
       <StateMessage
         title={getErrorMessage(error)}
         message={DEFAULT_ERROR.message}
-        compact={compact}
         action={
           onRetry && (
             <Button variant="outline" onClick={onRetry}>
