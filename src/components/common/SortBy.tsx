@@ -13,6 +13,8 @@ export default function SortBy({ options }: { options: SortOption[] }) {
   function handleChange(value: string) {
     const next = new URLSearchParams(searchParams)
     next.set("sortBy", value)
+    // A new order starts from the first page, same as Filter
+    if (next.get("page")) next.set("page", "1")
     setSearchParams(next)
   }
 

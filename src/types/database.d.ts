@@ -104,7 +104,8 @@ export interface Property {
   gallery_images: string[]
   year_built?: number
   furnished: boolean
-  agent_id: string
+  // Null when no agent is assigned
+  agent_id: string | null
   views_count: number
   // Joined agent data (from user_profiles via FK)
   agent?: PropertyAgent | null
