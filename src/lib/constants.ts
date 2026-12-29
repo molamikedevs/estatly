@@ -44,7 +44,11 @@ export const CLIENT_STAGES: {
   label: string
   text: string
 }[] = [
-  { status: "active", label: "Active", text: "Still looking" },
+  {
+    status: "active",
+    label: "Active",
+    text: "Still looking. The photo is the home from their latest viewing",
+  },
   { status: "closed-won", label: "Won", text: "Bought or rented" },
   { status: "closed-lost", label: "Lost", text: "Went elsewhere" },
   { status: "inactive", label: "Inactive", text: "Paused for now" },

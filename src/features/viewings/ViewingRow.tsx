@@ -1,3 +1,4 @@
+import Photo from "@/components/common/Photo"
 import { useUser } from "@/hooks/useUser"
 import { viewingStatusOptions } from "@/lib/constants"
 import {
@@ -33,14 +34,7 @@ export default function ViewingRow({ viewing }: { viewing: Viewing }) {
       </p>
 
       <div className="h-[78px] bg-background max-lg:col-start-1 max-lg:row-span-3 max-lg:row-start-1 lg:h-[88px]">
-        {property?.main_image && (
-          <img
-            src={property.main_image}
-            alt=""
-            loading="lazy"
-            className="size-full object-cover"
-          />
-        )}
+        <Photo src={property?.main_image} />
       </div>
 
       <div>

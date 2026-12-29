@@ -161,6 +161,8 @@ export interface Client {
   status: ClientStatus
   agent: ClientAgent | null
   viewing_count: number
+  // The property from their latest viewing
+  latest_home: { id: number; title: string; main_image: string | null } | null
 }
 
 // ─── Settings ─────────────────────────────────────────

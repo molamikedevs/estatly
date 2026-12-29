@@ -1,3 +1,4 @@
+import Photo from "@/components/common/Photo"
 import { formatPrice, numberWord } from "@/lib/helpers"
 import { cn } from "@/lib/utils"
 import type { DashboardProperty } from "@/types/database"
@@ -40,14 +41,7 @@ export default function PendingHomes({
             <li key={home.id} className="min-w-0">
               <Link to={`/properties/${home.id}`} className="group block">
                 <div className="h-36 bg-muted lg:h-[190px]">
-                  {home.main_image && (
-                    <img
-                      src={home.main_image}
-                      alt=""
-                      loading="lazy"
-                      className="size-full object-cover"
-                    />
-                  )}
+                  <Photo src={home.main_image} />
                 </div>
                 <h3 className="mt-2.5 text-xl leading-tight underline-offset-4 group-hover:underline">
                   {home.neighborhood ?? home.title}

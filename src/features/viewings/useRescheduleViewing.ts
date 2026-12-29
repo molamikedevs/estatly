@@ -12,6 +12,7 @@ export function useRescheduleViewing() {
       toast.success("Viewing rescheduled")
       queryClient.invalidateQueries({ queryKey: ["viewings"] })
       queryClient.invalidateQueries({ queryKey: ["dashboard"] })
+      queryClient.invalidateQueries({ queryKey: ["clients"] })
       queryClient.invalidateQueries({ queryKey: ["team"] })
     },
 
