@@ -16,7 +16,7 @@ export default function PageHeader({
   return (
     <div>
       <PageTitle title={title} />
-      <h1 className="text-[32px] leading-tight lg:text-[44px]">{title}</h1>
+      <h1>{title}</h1>
       <p className="mt-1 text-muted-foreground">
         {subText}
         {!isLoading && count > 0 && (

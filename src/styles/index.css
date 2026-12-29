@@ -172,6 +172,11 @@
     @apply font-heading font-normal;
   }
 
+  /* Page titles. A class on the h1 still wins */
+  h1 {
+    @apply text-[32px] leading-tight lg:text-[44px];
+  }
+
   /* Without this, the browser fakes a bold Tenor Sans */
   h1,
   h2,

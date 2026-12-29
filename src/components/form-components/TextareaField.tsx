@@ -30,7 +30,7 @@ export default function TextareaField<T extends FieldValues>({
             {maxLength && (
               <p
                 className={cn(
-                  "text-right text-[10px] tabular-nums",
+                  "text-right text-sm tabular-nums",
                   nearLimit ? "text-warning" : "text-muted-foreground"
                 )}
               >

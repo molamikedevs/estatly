@@ -18,6 +18,8 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-link",
+        // A page's main button in the top menu: a text link below lg
+        page: "bg-primary text-primary-foreground hover:bg-primary/85 max-lg:bg-transparent max-lg:px-0 max-lg:text-link",
       },
       size: {
         default:

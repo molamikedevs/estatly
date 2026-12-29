@@ -8,10 +8,11 @@ import { useCreateViewing } from "./useCreateViewing"
 type Duration = ViewingFormValues["duration_minutes"]
 
 interface UseViewingFormParams {
+  propertyId?: number
   onClose: () => void
 }
 
-export function useViewingForm({ onClose }: UseViewingFormParams) {
+export function useViewingForm({ propertyId, onClose }: UseViewingFormParams) {
   const { createViewing, isPending } = useCreateViewing()
   const { settings } = useSettings()
 
@@ -19,7 +20,7 @@ export function useViewingForm({ onClose }: UseViewingFormParams) {
     resolver: zodResolver(viewingFormSchema),
     mode: "onTouched",
     defaultValues: {
-      property_id: "",
+      property_id: propertyId ? String(propertyId) : "",
       client_id: "",
       scheduled_at: "",
       duration_minutes: "30",

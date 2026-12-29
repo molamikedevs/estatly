@@ -28,27 +28,20 @@ interface DatePickerFieldProps<T extends FieldValues> {
   label: string
   required?: boolean
   optional?: boolean
-  /** Show a time input alongside the date, in Dubai time. Default false. */
-  withTime?: boolean
-  /** Restrict selectable dates. */
-  fromYear?: number
-  toYear?: number
-  disableFuture?: boolean
-  disablePast?: boolean
 }
 
 /* ── value <-> Date helpers ───────────────────────────── */
 
-// With a time, the value is a real moment, so read it on Dubai's clock.
+// The value is a real moment, so read it on Dubai's clock.
 // TZDate is a Date whose getHours, setHours and so on use that time zone.
-function parseValue(value: string, withTime: boolean): Date | undefined {
+function parseValue(value: string): Date | undefined {
   if (!value) return undefined
-  const d = withTime ? new TZDate(value, DUBAI) : new Date(value)
+  const d = new TZDate(value, DUBAI)
   return isNaN(d.getTime()) ? undefined : d
 }
 
 // "Sat, Oct 31 at 12:00", with the year only when it is not this year
-function formatDisplay(date: Date, withTime: boolean) {
+function formatDisplay(date: Date) {
   const sameYear = date.getFullYear() === new Date().getFullYear()
 
   const datePart = date.toLocaleDateString("en-US", {
@@ -57,7 +50,6 @@ function formatDisplay(date: Date, withTime: boolean) {
     day: "numeric",
     year: sameYear ? undefined : "numeric",
   })
-  if (!withTime) return datePart
 
   const timePart = date.toLocaleTimeString("en-US", {
     hour: "2-digit",
@@ -79,11 +71,6 @@ export default function DatePickerField<T extends FieldValues>({
   label,
   required,
   optional,
-  withTime = false,
-  fromYear,
-  toYear,
-  disableFuture,
-  disablePast,
 }: DatePickerFieldProps<T>) {
   const [open, setOpen] = useState(false)
 
@@ -92,7 +79,7 @@ export default function DatePickerField<T extends FieldValues>({
       control={control}
       name={name}
       render={({ field, fieldState }) => {
-        const selected = parseValue(field.value, withTime)
+        const selected = parseValue(field.value)
 
         // Apply a time string to the selected date (or today), Dubai time
         function applyTime(time: string) {
@@ -108,11 +95,10 @@ export default function DatePickerField<T extends FieldValues>({
             return
           }
           // Keep the chosen time when only the date changes
-          if (withTime && selected) {
+          if (selected) {
             date.setHours(selected.getHours(), selected.getMinutes(), 0, 0)
           }
           field.onChange(new Date(date).toISOString())
-          if (!withTime) setOpen(false)
         }
 
         // Closing the picker counts as leaving the field, so errors can show
@@ -142,11 +128,7 @@ export default function DatePickerField<T extends FieldValues>({
                   )}
                 >
                   <span className="truncate">
-                    {selected
-                      ? formatDisplay(selected, withTime)
-                      : withTime
-                        ? "Pick date and time"
-                        : "Pick a date"}
+                    {selected ? formatDisplay(selected) : "Pick date and time"}
                   </span>
                 </Button>
               </PopoverTrigger>
@@ -155,37 +137,26 @@ export default function DatePickerField<T extends FieldValues>({
                 <Calendar
                   mode="single"
                   selected={selected}
-                  timeZone={withTime ? DUBAI : undefined}
+                  timeZone={DUBAI}
                   onSelect={handleSelectDate}
-                  captionLayout={fromYear || toYear ? "dropdown" : "label"}
-                  startMonth={fromYear ? new Date(fromYear, 0) : undefined}
-                  endMonth={toYear ? new Date(toYear, 11) : undefined}
-                  disabled={(date) => {
-                    if (disableFuture && date > new Date()) return true
-                    if (disablePast && date < startOfToday({ in: inDubai })) {
-                      return true
-                    }
-                    return false
-                  }}
+                  disabled={(date) => date < startOfToday({ in: inDubai })}
                   autoFocus
                 />
 
-                {withTime && (
-                  <div className="border-t p-3">
-                    <label
-                      htmlFor={`${id}-time`}
-                      className="block text-[15px] text-muted-foreground"
-                    >
-                      Time in Dubai
-                    </label>
-                    <Input
-                      id={`${id}-time`}
-                      type="time"
-                      value={selected ? toTimeInput(selected) : ""}
-                      onChange={(e) => applyTime(e.target.value)}
-                    />
-                  </div>
-                )}
+                <div className="border-t p-3">
+                  <label
+                    htmlFor={`${id}-time`}
+                    className="block text-[15px] text-muted-foreground"
+                  >
+                    Time in Dubai
+                  </label>
+                  <Input
+                    id={`${id}-time`}
+                    type="time"
+                    value={selected ? toTimeInput(selected) : ""}
+                    onChange={(e) => applyTime(e.target.value)}
+                  />
+                </div>
               </PopoverContent>
             </Popover>
 

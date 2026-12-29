@@ -19,7 +19,7 @@ export default function Filter({ filterField, options }: FilterProps) {
   }
 
   return (
-    <div role="group" className="flex gap-6">
+    <div role="group" className="flex gap-5 sm:gap-6">
       {options.map((option) => (
         <button
           key={option.value}

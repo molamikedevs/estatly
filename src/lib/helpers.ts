@@ -1,4 +1,5 @@
-import type { StatusCount } from "@/types/database"
+import { propertyTypes } from "@/lib/constants"
+import type { Property, StatusCount } from "@/types/database"
 import { tz } from "@date-fns/tz"
 import type { QueryClient } from "@tanstack/react-query"
 
@@ -47,13 +48,32 @@ export function formatAmount(amount: number) {
   }).format(amount)
 }
 
-// Rentals are priced per year
+// Rentals are priced per year: "AED 145,000 a year"
 export function formatPrice(price: number, listingType: string) {
   const amount = formatAmount(price)
-  return listingType === "rent" ? `${amount}/yr` : amount
+  return listingType === "rent" ? `${amount} a year` : amount
 }
+
 export function formatSize(sqm: number) {
   return `${Math.round(sqm)} m²`
+}
+
+// "2 bed, 2 bath, 111 m²", or "Office, 2 bath, 180 m²" without bedrooms
+export function formatSpecs(
+  property: Pick<
+    Property,
+    "bedrooms" | "bathrooms" | "size_sqm" | "property_type"
+  >
+) {
+  const type = propertyTypes.find((t) => t.value === property.property_type)
+
+  return [
+    property.bedrooms ? `${property.bedrooms} bed` : type?.label,
+    property.bathrooms ? `${property.bathrooms} bath` : null,
+    formatSize(property.size_sqm),
+  ]
+    .filter(Boolean)
+    .join(", ")
 }
 
 export function formatViewingDate(iso: string) {
