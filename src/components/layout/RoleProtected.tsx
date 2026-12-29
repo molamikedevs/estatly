@@ -7,14 +7,9 @@ import { Navigate } from "react-router-dom"
 interface Props {
   children: ReactNode
   allowed: UserRole[]
-  fallbackPath?: string
 }
 
-export default function RoleProtected({
-  children,
-  allowed,
-  fallbackPath = "/dashboard",
-}: Props) {
+export default function RoleProtected({ children, allowed }: Props) {
   const { isLoading, user } = useUser()
 
   // Inside the layout, so the sidebar stays visible
@@ -24,7 +19,7 @@ export default function RoleProtected({
   const hasAccess = role ? allowed.includes(role) : false
 
   // Wrong role: send them somewhere they are allowed to be
-  if (!hasAccess) return <Navigate to={fallbackPath} replace />
+  if (!hasAccess) return <Navigate to="/dashboard" replace />
 
   return <>{children}</>
 }

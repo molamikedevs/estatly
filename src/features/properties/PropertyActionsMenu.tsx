@@ -89,8 +89,7 @@ export default function PropertyActionsMenu({
   triggerVariant = "outline",
   className,
 }: PropertyActionsMenuProps) {
-  const { canEdit, canPublish, canSetSaleStatus, canDelete } =
-    usePropertyPermissions(property)
+  const { canEdit, canPublish, canDelete } = usePropertyPermissions(property)
   const { updateStatus, isPending } = useUpdatePropertyStatus()
 
   const isAwaitingApproval = property.status === "pending-approval"
@@ -122,7 +121,7 @@ export default function PropertyActionsMenu({
   }
 
   // Live listings only: pending ones need approval, closed ones re-listing
-  if (canSetSaleStatus && !isAwaitingApproval && !isClosed) {
+  if (canEdit && !isAwaitingApproval && !isClosed) {
     sections.push(
       <DropdownMenuGroup>
         <DropdownMenuLabel className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">

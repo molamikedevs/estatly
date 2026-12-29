@@ -1,5 +1,5 @@
 import { updateTeamMemberApi } from "@/api/apiTeam"
-import { refreshPeople } from "@/lib/refreshPeople"
+import { refreshPeople } from "@/lib/helpers"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "sonner"
 

@@ -58,9 +58,12 @@ export default function Pagination({
     >
       <p className="text-xs text-muted-foreground">
         Showing{" "}
-        <span className="tabular font-medium text-foreground">{from}</span>–
-        <span className="tabular font-medium text-foreground">{to}</span> of{" "}
-        <span className="tabular font-medium text-foreground">{count}</span>{" "}
+        <span className="font-medium text-foreground tabular-nums">{from}</span>
+        –<span className="font-medium text-foreground tabular-nums">{to}</span>{" "}
+        of{" "}
+        <span className="font-medium text-foreground tabular-nums">
+          {count}
+        </span>{" "}
         {label}
       </p>
 
@@ -89,7 +92,7 @@ export default function Pagination({
                 aria-label={`Page ${item}`}
                 aria-current={item === currentPage ? "page" : undefined}
                 className={cn(
-                  "tabular h-8 min-w-8 px-2 text-xs",
+                  "h-8 min-w-8 px-2 text-xs tabular-nums",
                   item === currentPage
                     ? "bg-primary text-primary-foreground shadow-sm hover:bg-primary hover:text-primary-foreground"
                     : "text-muted-foreground hover:bg-accent hover:text-foreground"
@@ -109,7 +112,7 @@ export default function Pagination({
           )}
         </div>
 
-        <span className="tabular px-2 text-xs text-muted-foreground sm:hidden">
+        <span className="px-2 text-xs text-muted-foreground tabular-nums sm:hidden">
           <span className="font-medium text-foreground">{currentPage}</span> /{" "}
           {pageCount}
         </span>

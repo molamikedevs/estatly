@@ -1,4 +1,3 @@
-import Heading from "@/components/common/Heading"
 import PageTitle from "@/components/common/PageTitle"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft, Compass, Home, Search } from "lucide-react"
@@ -10,8 +9,6 @@ export default function PageNotFound() {
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-12">
       <PageTitle title="Page not found" />
-      <div className="pattern-dots pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)] opacity-30" />
-
       <div className="relative w-full max-w-[520px] text-center">
         <div className="relative mx-auto mb-8 flex h-32 w-32 items-center justify-center">
           <span className="absolute inset-0 rounded-full bg-primary/10 blur-2xl" />
@@ -20,9 +17,9 @@ export default function PageNotFound() {
           </span>
         </div>
 
-        <Heading as="h2" className="text-3xl">
+        <h1 className="text-3xl font-semibold tracking-tight">
           Page not found
-        </Heading>
+        </h1>
         <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved. Let's get
           you back on track.

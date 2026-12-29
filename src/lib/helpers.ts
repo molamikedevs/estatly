@@ -1,4 +1,6 @@
+import type { StatusCount } from "@/types/database"
 import { tz } from "@date-fns/tz"
+import type { QueryClient } from "@tanstack/react-query"
 
 // The agency works in Dubai, so every date and time is shown and picked in
 // Dubai time, wherever the user is. The database stores UTC.
@@ -120,4 +122,40 @@ export function cleanSearch(term: string) {
     .replace(/[,()%_*\\]/g, " ")
     .replace(/\s+/g, " ")
     .trim()
+}
+
+// Turns rows into [{ status, count }], e.g. for the dashboard charts
+export function countByStatus(
+  rows: { status: string | null }[]
+): StatusCount[] {
+  const counts: Record<string, number> = {}
+
+  for (const row of rows) {
+    const status = row.status ?? "unknown"
+    counts[status] = (counts[status] ?? 0) + 1
+  }
+
+  return Object.entries(counts).map(([status, count]) => ({ status, count }))
+}
+
+// The count for one status, or 0 when it has no rows
+export function countOf(rows: StatusCount[], status: string) {
+  return rows.find((row) => row.status === status)?.count ?? 0
+}
+
+// A person's name and photo are joined into all of these lists, so a
+// change to anyone's profile must refresh them all
+const PEOPLE_KEYS = [
+  ["user"],
+  ["team"],
+  ["clients"],
+  ["properties"],
+  ["property"],
+  ["viewings"],
+  ["dashboard"],
+]
+
+export function refreshPeople(queryClient: QueryClient) {
+  // Only queries on screen refetch now; the rest refetch when visited
+  PEOPLE_KEYS.forEach((queryKey) => queryClient.invalidateQueries({ queryKey }))
 }

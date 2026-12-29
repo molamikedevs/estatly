@@ -1,15 +1,11 @@
 import { cn } from "@/lib/utils"
+import type { SelectOption } from "@/types/global"
 import { useSearchParams } from "react-router-dom"
 import { Button } from "../ui/button"
 
-interface FilterOption {
-  value: string
-  label: string
-}
-
 interface FilterProps {
   filterField: string
-  options: FilterOption[]
+  options: SelectOption[]
 }
 
 export default function Filter({ filterField, options }: FilterProps) {

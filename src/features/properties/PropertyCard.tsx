@@ -30,7 +30,7 @@ export default function PropertyCard({
   const showImage = Boolean(property.main_image) && !imgError
 
   return (
-    <article className="card-hover group relative flex flex-col overflow-hidden rounded-xl border bg-card shadow-card">
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border bg-card">
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         {showImage ? (
           <img
@@ -65,7 +65,7 @@ export default function PropertyCard({
         {property.views_count > 0 && (
           <span className="pointer-events-none absolute bottom-2.5 left-2.5 flex items-center gap-1 rounded-full bg-background/90 px-2 py-0.5 text-[10px] font-medium text-muted-foreground shadow-sm backdrop-blur-sm">
             <Eye className="h-3 w-3" />
-            <span className="tabular">{property.views_count}</span>
+            <span className="tabular-nums">{property.views_count}</span>
             <span className="sr-only">views</span>
           </span>
         )}
@@ -126,7 +126,7 @@ function Spec({
     <div className="flex items-center gap-1">
       <dt className="sr-only">{label}</dt>
       <Icon aria-hidden className="h-3.5 w-3.5" />
-      <dd className="tabular font-medium text-foreground">{value}</dd>
+      <dd className="font-medium text-foreground tabular-nums">{value}</dd>
     </div>
   )
 }

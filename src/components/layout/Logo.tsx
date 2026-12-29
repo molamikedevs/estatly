@@ -1,6 +1,6 @@
+import BrandMark from "@/components/common/BrandMark"
 import { cn } from "@/lib/utils"
 import { Link } from "react-router-dom"
-import { LogoMark } from "../common/LogoMark"
 
 // Tile + name, linking to the dashboard: sidebar, login
 export default function Logo({ className }: { className?: string }) {
@@ -14,7 +14,7 @@ export default function Logo({ className }: { className?: string }) {
         className
       )}
     >
-      <LogoMark />
+      <BrandMark />
       {/* Hidden when the sidebar is collapsed to icons */}
       <span className="text-lg font-semibold tracking-tight text-foreground group-data-[collapsible=icon]:hidden">
         Estatly

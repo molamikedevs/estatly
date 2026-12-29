@@ -1,7 +1,6 @@
 import Filter from "@/components/common/Filter"
 import SearchInput from "@/components/common/SearchInput"
 import SortBy from "@/components/common/SortBy"
-import { SEARCH_PLACEHOLDERS } from "@/lib/constants"
 
 export default function PropertiesOperations() {
   return (
@@ -15,7 +14,7 @@ export default function PropertiesOperations() {
             { value: "sale", label: "For sale" },
           ]}
         />
-        <SearchInput placeholder={SEARCH_PLACEHOLDERS["/properties"]} />
+        <SearchInput />
       </div>
 
       <SortBy

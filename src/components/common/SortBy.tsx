@@ -1,12 +1,14 @@
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import type { SelectOption } from "@/types/global"
 import { useSearchParams } from "react-router-dom"
-import SortBySelect from "./SortbySelect"
 
-interface SortOption {
-  value: string
-  label: string
-}
-
-export default function SortBy({ options }: { options: SortOption[] }) {
+export default function SortBy({ options }: { options: SelectOption[] }) {
   const [searchParams, setSearchParams] = useSearchParams()
   const sortBy = searchParams.get("sortBy") || options[0].value
 
@@ -19,6 +21,17 @@ export default function SortBy({ options }: { options: SortOption[] }) {
   }
 
   return (
-    <SortBySelect options={options} value={sortBy} onChange={handleChange} />
+    <Select value={sortBy} onValueChange={handleChange}>
+      <SelectTrigger aria-label="Sort by" className="h-10 w-[180px]">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>
+        {options.map((option) => (
+          <SelectItem key={option.value} value={option.value}>
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   )
 }

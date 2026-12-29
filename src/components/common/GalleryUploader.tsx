@@ -109,7 +109,7 @@ export default function GalleryUploader({
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium">
               Property images{" "}
-              <span className="tabular text-xs font-normal text-muted-foreground">
+              <span className="text-xs font-normal text-muted-foreground tabular-nums">
                 ({value.length}/{MAX_IMAGES})
               </span>
             </p>
