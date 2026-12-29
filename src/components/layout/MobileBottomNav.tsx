@@ -7,7 +7,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { useUser } from "@/features/auth/useUser"
+import { useUser } from "@/hooks/useUser"
 import type { NavItem } from "@/lib/nav-items"
 import { getTabs, isActivePath } from "@/lib/nav-items"
 import { cn } from "@/lib/utils"

@@ -1,11 +1,11 @@
 import PasswordField from "@/components/form-components/PasswordField"
 import { Button } from "@/components/ui/button"
+import { useChangePassword } from "@/hooks/useChangePassword"
 import { passwordSchema, type PasswordFormValues } from "@/lib/validation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useQueryClient } from "@tanstack/react-query"
 import { useForm } from "react-hook-form"
 import { useNavigate } from "react-router-dom"
-import { useChangePassword } from "./useChangePassword"
 
 // The email link signs the user in for recovery; here they choose the new password
 export default function ResetPasswordForm() {

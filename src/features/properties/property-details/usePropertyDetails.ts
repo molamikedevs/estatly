@@ -1,4 +1,4 @@
-import { useSettings } from "@/features/settings/useSettings"
+import { useSettings } from "@/hooks/useSettings"
 import type { Property } from "@/types/database"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"

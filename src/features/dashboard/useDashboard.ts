@@ -1,5 +1,5 @@
 import { getDashboardApi } from "@/api/apiDashboard"
-import { useUser } from "@/features/auth/useUser"
+import { useUser } from "@/hooks/useUser"
 import { useQuery } from "@tanstack/react-query"
 
 export function useDashboard() {

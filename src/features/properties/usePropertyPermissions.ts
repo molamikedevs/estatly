@@ -1,4 +1,4 @@
-import { useUser } from "@/features/auth/useUser"
+import { useUser } from "@/hooks/useUser"
 import { can } from "@/lib/permissions"
 import type { Property } from "@/types/database"
 

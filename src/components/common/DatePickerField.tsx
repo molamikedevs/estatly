@@ -8,7 +8,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
-import { DUBAI, inDubai } from "@/lib/time-zone"
+import { DUBAI, inDubai } from "@/lib/helpers"
 import { cn } from "@/lib/utils"
 import { TZDate } from "@date-fns/tz"
 import { startOfToday } from "date-fns"

@@ -1,5 +1,5 @@
 -- =====================================================================
--- 04 Access rules                             Run on: ____________
+-- 04 Access rules                             Run on: 2026-12-29 (done)
 --
 -- What this fixes and why:
 -- 1. Sign-up is open (the app needs it to add team members), so anyone

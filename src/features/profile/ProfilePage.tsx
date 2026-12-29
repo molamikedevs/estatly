@@ -2,13 +2,13 @@ import ErrorMessage from "@/components/common/ErrorMessage"
 import PageHeader from "@/components/common/PageHeader"
 import ThemeSwitch from "@/components/theme/ThemeSwitch"
 import { Button } from "@/components/ui/button"
-import { useLogout } from "@/features/auth/useLogout"
-import { useUser } from "@/features/auth/useUser"
+import { useUser } from "@/hooks/useUser"
 import { LogOut } from "lucide-react"
 import type { ReactNode } from "react"
 import PasswordForm from "./PasswordForm"
 import ProfileDetailsForm from "./ProfileDetailsForm"
 import ProfileHeader from "./ProfileHeader"
+import { useLogout } from "./useLogout"
 
 export default function ProfilePage() {
   // Already loaded and cached by ProtectedRoute, so there is no loading state here

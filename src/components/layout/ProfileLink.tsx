@@ -1,6 +1,6 @@
 import UserAvatar from "@/components/common/UserAvatar"
 import { SidebarMenuButton } from "@/components/ui/sidebar"
-import { useUser } from "@/features/auth/useUser"
+import { useUser } from "@/hooks/useUser"
 import { ChevronRight } from "lucide-react"
 import { Link, useLocation } from "react-router-dom"
 import { collapsedButton, hideWhenCollapsed } from "./AppSidebar"
