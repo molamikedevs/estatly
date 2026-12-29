@@ -96,7 +96,7 @@ export default function ViewingsTable() {
               </ul>
             </div>
 
-            <Pagination count={count} label="viewings" />
+            <Pagination count={count} />
           </>
         )}
       />

@@ -9,7 +9,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import { cn } from "@/lib/utils"
 
 interface ConfirmDeleteProps {
   open: boolean
@@ -52,10 +51,7 @@ export default function ConfirmDelete({
               onConfirm()
             }}
             disabled={isPending}
-            className={cn(
-              "min-w-[100px] gap-2 bg-destructive text-white",
-              "hover:bg-destructive/90 focus-visible:ring-destructive/30"
-            )}
+            className="min-w-[100px]"
           >
             {isPending ? (
               <>

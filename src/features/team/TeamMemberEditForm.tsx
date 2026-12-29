@@ -6,7 +6,6 @@ import {
 } from "@/lib/validation"
 import type { TeamMember } from "@/types/database"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Briefcase, Phone, User as UserIcon } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { useUpdateTeamMember } from "./useUpdateTeamMember"
 
@@ -53,7 +52,6 @@ export default function TeamMemberEditForm({
           name="full_name"
           id="member-name"
           label="Full name"
-          icon={UserIcon}
           required
         />
         <TextField
@@ -61,7 +59,6 @@ export default function TeamMemberEditForm({
           name="phone"
           id="member-phone"
           label="Phone"
-          icon={Phone}
           type="tel"
           placeholder="+971 50 000 0000"
           optional
@@ -71,7 +68,6 @@ export default function TeamMemberEditForm({
           name="specialization"
           id="member-specialization"
           label="Specialization"
-          icon={Briefcase}
           placeholder="Residential sales"
           optional
         />

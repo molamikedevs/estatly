@@ -5,7 +5,7 @@ import SortBy from "@/components/common/SortBy"
 export default function PropertiesOperations() {
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8">
         <Filter
           filterField="listing_type"
           options={[

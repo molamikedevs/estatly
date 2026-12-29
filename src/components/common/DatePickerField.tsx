@@ -12,7 +12,6 @@ import { DUBAI, inDubai } from "@/lib/helpers"
 import { cn } from "@/lib/utils"
 import { TZDate } from "@date-fns/tz"
 import { startOfToday } from "date-fns"
-import { CalendarDays } from "lucide-react"
 import { useState } from "react"
 import {
   Controller,
@@ -48,7 +47,7 @@ function parseValue(value: string, withTime: boolean): Date | undefined {
   return isNaN(d.getTime()) ? undefined : d
 }
 
-// "Sat, Oct 31 · 12:00", with the year only when it is not this year
+// "Sat, Oct 31 at 12:00", with the year only when it is not this year
 function formatDisplay(date: Date, withTime: boolean) {
   const sameYear = date.getFullYear() === new Date().getFullYear()
 
@@ -65,7 +64,7 @@ function formatDisplay(date: Date, withTime: boolean) {
     minute: "2-digit",
     hour12: false,
   })
-  return `${datePart} · ${timePart}`
+  return `${datePart} at ${timePart}`
 }
 
 function toTimeInput(date: Date) {
@@ -138,11 +137,10 @@ export default function DatePickerField<T extends FieldValues>({
                   variant="outline"
                   aria-invalid={fieldState.invalid}
                   className={cn(
-                    "h-10 w-full min-w-0 justify-start gap-2 font-normal",
+                    "w-full min-w-0 justify-start border-0 border-b border-input px-0 font-normal hover:bg-transparent aria-expanded:bg-transparent aria-invalid:ring-0",
                     !selected && "text-muted-foreground"
                   )}
                 >
-                  <CalendarDays className="size-4 shrink-0 text-muted-foreground" />
                   <span className="truncate">
                     {selected
                       ? formatDisplay(selected, withTime)
@@ -176,7 +174,7 @@ export default function DatePickerField<T extends FieldValues>({
                   <div className="border-t p-3">
                     <label
                       htmlFor={`${id}-time`}
-                      className="mb-1.5 block text-xs font-medium text-muted-foreground"
+                      className="block text-[15px] text-muted-foreground"
                     >
                       Time in Dubai
                     </label>
@@ -185,7 +183,6 @@ export default function DatePickerField<T extends FieldValues>({
                       type="time"
                       value={selected ? toTimeInput(selected) : ""}
                       onChange={(e) => applyTime(e.target.value)}
-                      className="h-10 text-base"
                     />
                   </div>
                 )}

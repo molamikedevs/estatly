@@ -47,12 +47,15 @@ export default function FormSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className={cn("flex w-full flex-col gap-0 p-0", sizeClasses[size])}
+        className={cn(
+          "flex flex-col gap-0 p-0 max-sm:w-full!",
+          sizeClasses[size]
+        )}
       >
-        <SheetHeader className="border-b px-6 py-5">
-          <SheetTitle className="text-lg">{title}</SheetTitle>
+        <SheetHeader className="border-b px-6 pt-6 pb-5">
+          <SheetTitle>{title}</SheetTitle>
           {description && (
-            <SheetDescription className="text-xs">
+            <SheetDescription className="text-base">
               {description}
             </SheetDescription>
           )}

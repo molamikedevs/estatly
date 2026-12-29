@@ -129,7 +129,7 @@ export default function PropertyGallery({
               className={cn(
                 "relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg ring-2 ring-offset-2 ring-offset-background transition sm:w-28",
                 i === index
-                  ? "ring-primary"
+                  ? "ring-brand"
                   : "opacity-60 ring-transparent hover:opacity-100"
               )}
             >

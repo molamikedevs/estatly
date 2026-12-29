@@ -40,13 +40,13 @@ function getStatusActions(property: Property): StatusAction[] {
           status: "rented",
           label: "Mark rented",
           icon: KeyRound,
-          tone: "text-chart-4",
+          tone: "text-foreground",
         }
       : {
           status: "sold",
           label: "Mark sold",
           icon: CheckCircle,
-          tone: "text-chart-1",
+          tone: "text-foreground",
         }
 
   // An offer can fall through: the listing goes back on the market

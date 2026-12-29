@@ -3,7 +3,6 @@ import PasswordField from "@/components/form-components/PasswordField"
 import TextField from "@/components/form-components/TextField"
 import { FieldGroup } from "@/components/ui/field"
 import type { CreatableRole } from "@/types/database"
-import { Mail, User as UserIcon } from "lucide-react"
 import { useTeamMemberCreateForm } from "./useTeamMemberCreateForm"
 
 interface TeamMemberCreateFormProps {
@@ -34,7 +33,6 @@ export default function TeamMemberCreateForm({
             name="full_name"
             id="member-new-name"
             label="Full name"
-            icon={UserIcon}
             placeholder="Omar Al-Rashid"
             autoComplete="off"
             required
@@ -44,7 +42,6 @@ export default function TeamMemberCreateForm({
             name="email"
             id="member-new-email"
             label="Email"
-            icon={Mail}
             type="email"
             placeholder="name@agency.com"
             autoComplete="off"

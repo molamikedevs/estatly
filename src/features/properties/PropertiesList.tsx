@@ -80,7 +80,7 @@ export default function PropertiesList() {
                 />
               ))}
             </div>
-            <Pagination count={count} label="properties" />
+            <Pagination count={count} />
           </div>
         )}
       />

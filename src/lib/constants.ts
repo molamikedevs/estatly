@@ -78,8 +78,8 @@ export const PROPERTY_STATUS: Record<
   published: { label: "Published", tone: "text-success" },
   "pending-approval": { label: "Pending approval", tone: "text-warning" },
   "under-offer": { label: "Under offer", tone: "text-info" },
-  sold: { label: "Sold", tone: "text-chart-1" },
-  rented: { label: "Rented", tone: "text-chart-4" },
+  sold: { label: "Sold", tone: "text-muted-foreground" },
+  rented: { label: "Rented", tone: "text-muted-foreground" },
 }
 
 // Viewing lengths in minutes, as strings for select fields

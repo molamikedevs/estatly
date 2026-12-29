@@ -12,7 +12,7 @@ interface Props {
 export default function RoleProtected({ children, allowed }: Props) {
   const { isLoading, user } = useUser()
 
-  // Inside the layout, so the sidebar stays visible
+  // Inside the layout, so the menu stays visible
   if (isLoading) return <Loader fullScreen={false} />
 
   const role = user?.user_profile?.role

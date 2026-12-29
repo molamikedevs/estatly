@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { getErrorMessage } from "@/lib/errors"
 import { DEFAULT_ERROR } from "@/lib/states"
-import { CircleAlert } from "lucide-react"
 import StateMessage from "./StateMessage"
 
 export default function ErrorMessage({
@@ -16,13 +15,12 @@ export default function ErrorMessage({
   return (
     <div role="alert">
       <StateMessage
-        icon={<CircleAlert />}
         title={getErrorMessage(error)}
         message={DEFAULT_ERROR.message}
         compact={compact}
         action={
           onRetry && (
-            <Button variant="outline" size="sm" onClick={onRetry}>
+            <Button variant="outline" onClick={onRetry}>
               Try again
             </Button>
           )

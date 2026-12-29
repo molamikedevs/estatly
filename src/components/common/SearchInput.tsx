@@ -1,6 +1,5 @@
 import { Input } from "@/components/ui/input"
 import { SEARCH_DEBOUNCE_MS } from "@/lib/constants"
-import { Search } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { useSearchParams } from "react-router-dom"
 
@@ -46,17 +45,14 @@ export default function SearchInput() {
   }
 
   return (
-    <div className="relative w-full max-w-md">
-      <Search className="icon-class" />
-      <Input
-        type="search"
-        value={draft ?? urlSearch}
-        onChange={(e) => handleChange(e.target.value)}
-        placeholder={PLACEHOLDER}
-        aria-label={PLACEHOLDER}
-        enterKeyHint="search"
-        className="h-10 bg-muted/50 pl-9"
-      />
-    </div>
+    <Input
+      type="search"
+      value={draft ?? urlSearch}
+      onChange={(e) => handleChange(e.target.value)}
+      placeholder={PLACEHOLDER}
+      aria-label={PLACEHOLDER}
+      enterKeyHint="search"
+      className="sm:w-72"
+    />
   )
 }

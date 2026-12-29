@@ -4,6 +4,7 @@ import PageHeader from "@/components/common/PageHeader"
 import FormSheet from "@/components/form-components/FormSheet"
 import { EMPTY_AGENTS, EMPTY_MANAGERS } from "@/lib/states"
 import type { CreatableRole, TeamMember } from "@/types/database"
+import { NavLink } from "react-router-dom"
 import TeamMemberCard from "./TeamMemberCard"
 import TeamMemberCreateForm from "./TeamMemberCreateForm"
 import TeamMemberEditForm from "./TeamMemberEditForm"
@@ -72,6 +73,18 @@ export default function TeamMemberList({ role }: { role: CreatableRole }) {
           </CreateButton>
         )}
       </div>
+
+      {/* Managers are for admins only, so a manager sees no tabs */}
+      {isAdmin && (
+        <nav aria-label="Team" className="flex gap-6">
+          <NavLink to="/agents" className="tab">
+            Agents
+          </NavLink>
+          <NavLink to="/managers" className="tab">
+            Managers
+          </NavLink>
+        </nav>
+      )}
 
       <DataRenderer
         data={team}

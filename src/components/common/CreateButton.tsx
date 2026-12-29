@@ -1,5 +1,5 @@
+import PageAction from "@/components/layout/PageAction"
 import { Button } from "@/components/ui/button"
-import { Plus } from "lucide-react"
 import { useState, type ReactNode } from "react"
 import FormSheet from "../form-components/FormSheet"
 
@@ -14,8 +14,8 @@ interface CreateButtonProps {
 }
 
 /**
- * A trigger button paired with a FormSheet. Owns the open/close state
- * so callers only have to describe what the sheet contains.
+ * The page's main button (in the top menu) paired with a FormSheet. Owns the
+ * open/close state, so callers only describe what the sheet contains.
  */
 export default function CreateButton({
   label,
@@ -29,10 +29,15 @@ export default function CreateButton({
 
   return (
     <>
-      <Button onClick={() => setOpen(true)} className="gap-2 shadow-sm">
-        <Plus className="h-4 w-4" />
-        {label}
-      </Button>
+      <PageAction>
+        {/* A link on phones, a button when there is room */}
+        <Button
+          onClick={() => setOpen(true)}
+          className="max-lg:bg-transparent max-lg:px-0 max-lg:text-link"
+        >
+          {label}
+        </Button>
+      </PageAction>
 
       <FormSheet
         open={open}

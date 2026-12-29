@@ -7,16 +7,11 @@ export default function ResetPassword() {
     <AuthShell
       title="Choose a new password"
       description="You'll be signed in once it's saved."
-      footer={
-        <Link
-          to="/forgot-password"
-          className="font-medium text-primary hover:underline"
-        >
-          Link expired? Send a new one
-        </Link>
-      }
     >
       <ResetPasswordForm />
+      <Link to="/forgot-password" className="mt-6 inline-block text-link">
+        Link expired? Send a new one
+      </Link>
     </AuthShell>
   )
 }

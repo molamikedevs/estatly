@@ -38,7 +38,7 @@ export default function ProfilePage() {
             <SettingRow
               title="Appearance"
               description="Switch between light and dark mode."
-              action={<ThemeSwitch variant="outline" />}
+              action={<ThemeSwitch />}
             />
 
             <SettingRow

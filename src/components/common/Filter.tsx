@@ -1,7 +1,5 @@
-import { cn } from "@/lib/utils"
 import type { SelectOption } from "@/types/global"
 import { useSearchParams } from "react-router-dom"
-import { Button } from "../ui/button"
 
 interface FilterProps {
   filterField: string
@@ -21,30 +19,18 @@ export default function Filter({ filterField, options }: FilterProps) {
   }
 
   return (
-    <div
-      role="group"
-      className="inline-flex items-center gap-1 rounded-lg border bg-card p-1 shadow-sm"
-    >
-      {options.map((option) => {
-        const isActive = option.value === currentFilter
-        return (
-          <Button
-            key={option.value}
-            variant="ghost"
-            size="sm"
-            aria-pressed={isActive}
-            onClick={() => handleClick(option.value)}
-            className={cn(
-              "h-8 px-3 text-xs font-medium transition-colors",
-              isActive
-                ? "bg-primary text-primary-foreground shadow-sm hover:bg-primary hover:text-primary-foreground"
-                : "text-muted-foreground hover:bg-accent hover:text-foreground"
-            )}
-          >
-            {option.label}
-          </Button>
-        )
-      })}
+    <div role="group" className="flex gap-6">
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          aria-pressed={option.value === currentFilter}
+          onClick={() => handleClick(option.value)}
+          className="tab"
+        >
+          {option.label}
+        </button>
+      ))}
     </div>
   )
 }

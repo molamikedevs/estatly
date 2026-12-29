@@ -82,7 +82,7 @@ export default function PropertyCard({
       <div className="flex flex-1 flex-col p-3.5">
         <PropertyPrice property={property} className="text-base" />
 
-        <h3 className="mt-0.5 line-clamp-1 text-sm font-semibold transition-colors group-hover:text-primary">
+        <h3 className="mt-0.5 line-clamp-1 text-sm font-semibold transition-colors group-hover:text-brand">
           {/* Stretched link: the whole card opens the listing, the menu sits above it */}
           <Link
             to={`/properties/${property.id}`}

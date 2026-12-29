@@ -47,8 +47,8 @@ export default function ResetPasswordForm() {
         autoComplete="new-password"
         required
       />
-      <Button type="submit" className="h-11 w-full" disabled={isPending}>
-        {isPending ? "Saving..." : "Save new password"}
+      <Button type="submit" size="lg" className="w-full" disabled={isPending}>
+        {isPending ? "Saving…" : "Save new password"}
       </Button>
     </form>
   )

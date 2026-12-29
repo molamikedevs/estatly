@@ -1,83 +1,26 @@
 import PageTitle from "@/components/common/PageTitle"
+import Logo from "@/components/layout/Logo"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft, Compass, Home, Search } from "lucide-react"
-import { Link, useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 
 export default function PageNotFound() {
-  const navigate = useNavigate()
-
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-12">
+    <main className="mx-auto min-h-svh max-w-[1440px] px-5 py-7 lg:px-12">
       <PageTitle title="Page not found" />
-      <div className="relative w-full max-w-[520px] text-center">
-        <div className="relative mx-auto mb-8 flex h-32 w-32 items-center justify-center">
-          <span className="absolute inset-0 rounded-full bg-primary/10 blur-2xl" />
-          <span className="relative text-[110px] leading-none font-bold tracking-tighter tabular-nums">
-            404
-          </span>
-        </div>
-
-        <h1 className="text-3xl font-semibold tracking-tight">
-          Page not found
-        </h1>
-        <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved. Let's get
-          you back on track.
-        </p>
-
-        <div className="mt-7 flex flex-col items-center justify-center gap-2 sm:flex-row">
-          <Button
-            variant="outline"
-            size="default"
-            onClick={() => navigate(-1)}
-            className="gap-2"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Go back
-          </Button>
-          <Button asChild size="default" className="gap-2 shadow-sm">
-            <Link to="/dashboard">
-              <Home className="h-4 w-4" />
-              Back to dashboard
-            </Link>
-          </Button>
-        </div>
-
-        <div className="mx-auto mt-12 max-w-md">
-          <p className="mb-3 text-[10px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-            You might be looking for
-          </p>
-          <div className="grid gap-2 sm:grid-cols-2">
-            <Link
-              to="/properties"
-              className="group flex items-center gap-3 rounded-lg border border-border/60 bg-card/60 p-3 text-left backdrop-blur-sm transition-colors hover:bg-accent"
-            >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                <Search className="h-4 w-4" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-medium">Browse properties</p>
-                <p className="truncate text-xs text-muted-foreground">
-                  View all listings
-                </p>
-              </div>
-            </Link>
-            <Link
-              to="/dashboard"
-              className="group flex items-center gap-3 rounded-lg border border-border/60 bg-card/60 p-3 text-left backdrop-blur-sm transition-colors hover:bg-accent"
-            >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                <Compass className="h-4 w-4" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-medium">Dashboard</p>
-                <p className="truncate text-xs text-muted-foreground">
-                  Overview and stats
-                </p>
-              </div>
-            </Link>
-          </div>
-        </div>
+      <Logo />
+      <h1 className="mt-[18vh] text-4xl leading-tight lg:text-6xl">
+        This page does not exist
+      </h1>
+      <p className="mt-4 max-w-md text-muted-foreground">
+        The link may be old, or the listing may have been deleted.
+      </p>
+      <div className="mt-8 flex flex-wrap items-center gap-6">
+        <Button asChild>
+          <Link to="/dashboard">Go to Today</Link>
+        </Button>
+        <Link to="/properties" className="text-link">
+          See all properties
+        </Link>
       </div>
     </main>
   )

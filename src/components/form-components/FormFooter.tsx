@@ -17,7 +17,7 @@ export function FormFooter({
   submittingLabel = "Saving…",
 }: FormFooterProps) {
   return (
-    <div className="flex items-center justify-end gap-2 border-t bg-muted/30 px-6 py-4">
+    <div className="flex items-center justify-end gap-2 border-t px-6 py-4">
       <Button
         type="button"
         variant="ghost"
@@ -27,11 +27,7 @@ export function FormFooter({
         Cancel
       </Button>
 
-      <Button
-        type="submit"
-        disabled={!canSave}
-        className="min-w-[120px] gap-2 shadow-sm"
-      >
+      <Button type="submit" disabled={!canSave} className="min-w-[120px] gap-2">
         {isSubmitting ? (
           <>
             <SpinnerMini />
