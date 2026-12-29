@@ -1,7 +1,7 @@
 import { BOOKABLE_STATUSES, RESCHEDULABLE_STATUSES } from "@/lib/constants"
 import { ConflictError, ForbiddenError, toRequestError } from "@/lib/errors"
 import action from "@/lib/handler/action"
-import { cleanSearch } from "@/lib/helpers"
+import { cleanSearch, inDubai } from "@/lib/helpers"
 import { supabase } from "@/lib/supabase"
 import {
   rescheduleViewingSchema,
@@ -17,6 +17,7 @@ import type {
   ViewingStatus,
   ViewingsQueryParams,
 } from "@/types/database"
+import { startOfToday } from "date-fns"
 
 // For the property picker in the viewing form
 export async function getBookablePropertiesApi(): Promise<
@@ -115,8 +116,7 @@ export async function updateViewingStatusApi(values: {
 }
 
 export async function getViewingsApi({
-  filter,
-  sortBy,
+  tab,
   page,
   search,
   pageSize,
@@ -125,13 +125,21 @@ export async function getViewingsApi({
   // instead of coming back with property: null
   let query = supabase.from("viewings").select(
     `*,
-       property:properties!inner(title, city, neighborhood, main_image),
-       client:clients(full_name, email, phone),
-       agent:user_profiles!viewings_agent_id_user_profiles_fkey(full_name, avatar, email)`,
+       property:properties!inner(title, city, main_image),
+       client:clients(full_name),
+       agent:user_profiles!viewings_agent_id_user_profiles_fkey(full_name)`,
     { count: "exact" }
   )
 
-  if (filter !== "all") query = query.eq("status", filter)
+  // "Coming up" starts at midnight today in Dubai, soonest first.
+  // Every other tab looks back, so the newest comes first
+  const today = startOfToday({ in: inDubai }).toISOString()
+
+  if (tab === "upcoming") query = query.gte("scheduled_at", today)
+  else if (tab === "earlier") query = query.lt("scheduled_at", today)
+  else query = query.eq("status", tab)
+
+  query = query.order("scheduled_at", { ascending: tab === "upcoming" })
 
   // Search on the joined property; cleaned so input cannot become filter syntax
   const term = cleanSearch(search)
@@ -139,8 +147,6 @@ export async function getViewingsApi({
     query = query.or(`title.ilike.%${term}%,city.ilike.%${term}%`, {
       referencedTable: "properties",
     })
-
-  query = query.order("scheduled_at", { ascending: sortBy === "soonest" })
 
   // One page of rows plus the total, for the pagination
   const from = (page - 1) * pageSize

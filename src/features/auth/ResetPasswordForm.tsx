@@ -37,7 +37,6 @@ export default function ResetPasswordForm() {
         label="New password"
         placeholder="At least 8 characters"
         autoComplete="new-password"
-        required
       />
       <PasswordField
         control={control}
@@ -45,7 +44,6 @@ export default function ResetPasswordForm() {
         id="confirm-password"
         label="Confirm new password"
         autoComplete="new-password"
-        required
       />
       <Button type="submit" size="lg" className="w-full" disabled={isPending}>
         {isPending ? "Saving…" : "Save new password"}

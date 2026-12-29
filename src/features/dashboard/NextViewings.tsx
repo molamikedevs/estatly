@@ -1,4 +1,9 @@
-import { formatViewingWhen, getClientLabel, inDubai } from "@/lib/helpers"
+import {
+  formatDuration,
+  formatViewingWhen,
+  getClientLabel,
+  inDubai,
+} from "@/lib/helpers"
 import type { DashboardViewing } from "@/types/database"
 import { isToday } from "date-fns"
 import { Link } from "react-router-dom"
@@ -48,7 +53,7 @@ export default function NextViewings({ viewings, isAgent }: NextViewingsProps) {
         )}
         <div className="absolute bottom-0 left-0 max-w-[88%] bg-background pt-4 pr-6 pl-5 lg:pt-6 lg:pr-10 lg:pl-12">
           <p className="text-muted-foreground">
-            Next viewing, {next.duration_minutes} minutes
+            Next viewing, {formatDuration(next.duration_minutes)}
           </p>
           <h1 className="text-[29px] lg:text-[40px]">
             {formatViewingWhen(next.scheduled_at)}

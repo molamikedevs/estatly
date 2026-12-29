@@ -18,7 +18,6 @@ export default function ControlledField<T extends FieldValues>({
   name,
   id,
   label,
-  required,
   optional,
   description,
   labelAddon,
@@ -26,9 +25,7 @@ export default function ControlledField<T extends FieldValues>({
 }: ControlledFieldProps<T>) {
   const labelEl = (
     <FieldLabel htmlFor={id}>
-      <FieldLabelText required={required} optional={optional}>
-        {label}
-      </FieldLabelText>
+      <FieldLabelText optional={optional}>{label}</FieldLabelText>
     </FieldLabel>
   )
 

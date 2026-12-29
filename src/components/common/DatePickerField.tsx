@@ -26,7 +26,6 @@ interface DatePickerFieldProps<T extends FieldValues> {
   name: FieldPath<T>
   id: string
   label: string
-  required?: boolean
   optional?: boolean
 }
 
@@ -69,7 +68,6 @@ export default function DatePickerField<T extends FieldValues>({
   name,
   id,
   label,
-  required,
   optional,
 }: DatePickerFieldProps<T>) {
   const [open, setOpen] = useState(false)
@@ -94,10 +92,9 @@ export default function DatePickerField<T extends FieldValues>({
             field.onChange("")
             return
           }
-          // Keep the chosen time when only the date changes
-          if (selected) {
-            date.setHours(selected.getHours(), selected.getMinutes(), 0, 0)
-          }
+          // Keep the chosen time when only the date changes. A first date
+          // starts at 10:00: midnight is never right for a viewing
+          date.setHours(selected?.getHours() ?? 10, selected?.getMinutes() ?? 0)
           field.onChange(new Date(date).toISOString())
         }
 
@@ -110,9 +107,7 @@ export default function DatePickerField<T extends FieldValues>({
         return (
           <Field data-invalid={fieldState.invalid} className="min-w-0">
             <FieldLabel htmlFor={id}>
-              <FieldLabelText required={required} optional={optional}>
-                {label}
-              </FieldLabelText>
+              <FieldLabelText optional={optional}>{label}</FieldLabelText>
             </FieldLabel>
 
             <Popover open={open} onOpenChange={handleOpenChange}>

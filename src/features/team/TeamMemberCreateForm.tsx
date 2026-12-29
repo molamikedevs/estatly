@@ -35,7 +35,6 @@ export default function TeamMemberCreateForm({
             label="Full name"
             placeholder="Omar Al-Rashid"
             autoComplete="off"
-            required
           />
           <TextField
             control={control}
@@ -45,7 +44,6 @@ export default function TeamMemberCreateForm({
             type="email"
             placeholder="name@agency.com"
             autoComplete="off"
-            required
           />
           <PasswordField
             control={control}
@@ -53,7 +51,6 @@ export default function TeamMemberCreateForm({
             id="member-new-password"
             label="Temporary password"
             placeholder="At least 8 characters"
-            required
           />
 
           <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">

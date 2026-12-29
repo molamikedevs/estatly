@@ -20,7 +20,6 @@ export interface SelectOption {
 
 export interface FieldLabelTextProps {
   children: ReactNode
-  required?: boolean
   optional?: boolean
 }
 
@@ -31,7 +30,6 @@ export interface ControlledFieldProps<T extends FieldValues> {
   name: Path<T>
   id: string
   label: string
-  required?: boolean
   optional?: boolean
   description?: ReactNode
   labelAddon?: ReactNode
@@ -74,7 +72,6 @@ export interface SelectFieldProps<T extends FieldValues> {
   label: string
   options: SelectOption[]
   placeholder?: string
-  required?: boolean
   optional?: boolean
 }
 

@@ -50,7 +50,6 @@ export default function LoginForm() {
           type="email"
           autoComplete="email"
           placeholder="you@agency.com"
-          required
         />
 
         <PasswordField
@@ -59,7 +58,6 @@ export default function LoginForm() {
           id="login-password"
           label="Password"
           autoComplete="current-password"
-          required
           labelAddon={
             <Link to="/forgot-password" className="text-[15px] text-link">
               Forgot password?

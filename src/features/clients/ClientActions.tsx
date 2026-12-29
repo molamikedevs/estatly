@@ -1,4 +1,5 @@
-import { Button } from "@/components/ui/button"
+import ConfirmDelete from "@/components/common/ConfirmDelete"
+import FormSheet from "@/components/form-components/FormSheet"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,71 +9,80 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { CLIENT_STAGES } from "@/lib/constants"
-import type { Client, ClientStatus } from "@/types/database"
-import { MoreHorizontal, Pencil, Trash2 } from "lucide-react"
+import type { Client } from "@/types/database"
+import { useState } from "react"
+import ClientForm from "./ClientForm"
+import { useDeleteClient } from "./useDeleteClient"
+import { useMoveClient } from "./useMoveClient"
 
-interface ClientActionsProps {
-  client: Client
-  onEdit: () => void
-  onMove: (status: ClientStatus) => void
-  onDelete: () => void
-}
+// "Edit" and "Move", with the form and the question that they open
+export default function ClientActions({ client }: { client: Client }) {
+  const { moveClient } = useMoveClient()
+  const { deleteClient, isPending: isDeleting } = useDeleteClient()
+  const [editOpen, setEditOpen] = useState(false)
+  const [deleteOpen, setDeleteOpen] = useState(false)
 
-export default function ClientActions({
-  client,
-  onEdit,
-  onMove,
-  onDelete,
-}: ClientActionsProps) {
   // Clients with viewings are records: close them with a stage, not a delete
   const canDelete = client.viewing_count === 0
   const otherStages = CLIENT_STAGES.filter((s) => s.status !== client.status)
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          size="icon"
-          variant="ghost"
-          className="-mt-1 -mr-2 size-9 shrink-0 text-muted-foreground"
-          aria-label={`Actions for ${client.full_name}`}
+    <>
+      <button
+        type="button"
+        onClick={() => setEditOpen(true)}
+        aria-label={`Edit ${client.full_name}`}
+        className="text-link"
+      >
+        Edit
+      </button>
+
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          aria-label={`Move ${client.full_name}`}
+          className="text-link"
         >
-          <MoreHorizontal />
-        </Button>
-      </DropdownMenuTrigger>
-
-      <DropdownMenuContent align="end" className="w-48">
-        <DropdownMenuItem onSelect={onEdit}>
-          <Pencil />
-          Edit
-        </DropdownMenuItem>
-
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel>Move to</DropdownMenuLabel>
-        {otherStages.map((stage) => (
-          <DropdownMenuItem
-            key={stage.status}
-            onSelect={() => onMove(stage.status)}
-          >
-            <span
-              aria-hidden="true"
-              className="size-2 rounded-full"
-              style={{ backgroundColor: stage.color }}
-            />
-            {stage.label}
-          </DropdownMenuItem>
-        ))}
-
-        {canDelete && (
-          <>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem variant="destructive" onSelect={onDelete}>
-              <Trash2 />
-              Delete
+          Move
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-44">
+          <DropdownMenuLabel>Move to</DropdownMenuLabel>
+          {otherStages.map(({ status, label }) => (
+            <DropdownMenuItem
+              key={status}
+              onSelect={() => moveClient({ id: client.id, status })}
+            >
+              {label}
             </DropdownMenuItem>
-          </>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
+          ))}
+          {canDelete && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => setDeleteOpen(true)}>
+                Delete
+              </DropdownMenuItem>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <FormSheet
+        open={editOpen}
+        onOpenChange={setEditOpen}
+        size="md"
+        title="Edit client"
+        description="Contact details and what they are looking for."
+      >
+        <ClientForm client={client} onClose={() => setEditOpen(false)} />
+      </FormSheet>
+
+      <ConfirmDelete
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
+        isPending={isDeleting}
+        title="Delete this client?"
+        description="Only for clients added by mistake. This can't be undone."
+        onConfirm={() => deleteClient(client.id)}
+      />
+    </>
   )
 }

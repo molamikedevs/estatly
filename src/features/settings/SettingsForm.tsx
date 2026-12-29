@@ -22,7 +22,6 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
             name="name"
             id="agency-name"
             label="Agency name"
-            required
           />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <TextField
@@ -58,7 +57,6 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
               label="Rate (%)"
               type="number"
               placeholder="2"
-              required
             />
           </div>
         </PageSection>
@@ -74,7 +72,6 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
               id="viewing-duration"
               label="Default length"
               options={durationOptions}
-              required
             />
           </div>
         </PageSection>

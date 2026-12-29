@@ -50,7 +50,6 @@ export default function PasswordForm() {
             id="profile-new-password"
             label="New password"
             autoComplete="new-password"
-            required
           />
           <PasswordField
             control={control}
@@ -58,7 +57,6 @@ export default function PasswordForm() {
             id="profile-confirm-password"
             label="Confirm new password"
             autoComplete="new-password"
-            required
           />
         </div>
 
