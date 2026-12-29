@@ -35,6 +35,7 @@ interface TeamMemberRowProps {
 
 export default function TeamMemberRow({ member, canEdit }: TeamMemberRowProps) {
   const [editOpen, setEditOpen] = useState(false)
+  const work = describeWork(member)
   // Managers approve listings, they don't have their own
   const isAgent = member.role === "agent"
 
@@ -54,7 +55,7 @@ export default function TeamMemberRow({ member, canEdit }: TeamMemberRowProps) {
         <div className="min-w-0">
           <h3 className="text-[23px] leading-tight">{member.full_name}</h3>
           <p>{member.specialization || "No specialization yet"}</p>
-          <p className="text-muted-foreground">{describeWork(member)}</p>
+          {work && <p className="text-muted-foreground">{work}</p>}
 
           <div className="mt-2 flex gap-4">
             {member.phone && (
