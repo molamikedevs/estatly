@@ -19,14 +19,14 @@ export default function SwitchField<T extends FieldValues>({
       render={({ field }) => (
         <Field
           orientation="horizontal"
-          className="justify-between rounded-lg border border-border/60 bg-muted/30 px-4 py-3"
+          className="justify-between border-b border-input py-3"
         >
           <div>
             <FieldLabel htmlFor={id}>
               <FieldLabelText>{label}</FieldLabelText>
             </FieldLabel>
             {description && (
-              <FieldDescription className="text-xs">
+              <FieldDescription className="text-[15px]">
                 {description}
               </FieldDescription>
             )}

@@ -1,7 +1,6 @@
 import { cn } from "@/lib/utils"
-import BrandMark from "./BrandMark"
 
-// fullScreen: app start and sign-in check. Otherwise: inside the layout, sidebar stays visible.
+// fullScreen: app start and sign-in check. Otherwise: under the top menu.
 export default function Loader({
   fullScreen = true,
 }: {
@@ -10,14 +9,14 @@ export default function Loader({
   return (
     <div
       role="status"
-      aria-live="polite"
       className={cn(
-        "flex flex-col items-center justify-center gap-4",
-        fullScreen ? "min-h-svh bg-background" : "min-h-[60svh]"
+        "flex items-center justify-center",
+        fullScreen ? "min-h-svh" : "min-h-[60svh]"
       )}
     >
-      <BrandMark className="size-12 animate-pulse" />
-      <span className="text-sm font-medium text-muted-foreground">Loading</span>
+      <span className="animate-pulse font-heading text-2xl text-brand">
+        Loading
+      </span>
     </div>
   )
 }

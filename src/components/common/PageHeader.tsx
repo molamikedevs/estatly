@@ -16,11 +16,11 @@ export default function PageHeader({
   return (
     <div>
       <PageTitle title={title} />
-      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
+      <h1 className="text-[32px] leading-tight lg:text-[44px]">{title}</h1>
+      <p className="mt-1 text-muted-foreground">
         {subText}
         {!isLoading && count > 0 && (
-          <span className="tabular-nums"> · {count} total</span>
+          <span className="tabular-nums">, {count} in total</span>
         )}
       </p>
     </div>

@@ -22,7 +22,7 @@ export default function SortBy({ options }: { options: SelectOption[] }) {
 
   return (
     <Select value={sortBy} onValueChange={handleChange}>
-      <SelectTrigger aria-label="Sort by" className="h-10 w-[180px]">
+      <SelectTrigger aria-label="Sort by" className="w-44">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

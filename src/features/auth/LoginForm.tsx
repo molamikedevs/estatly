@@ -5,14 +5,17 @@ import { useLogin } from "@/features/auth/useLogin"
 import { DEMO_ACCOUNTS, DEMO_PASSWORD, type DemoRole } from "@/lib/demo"
 import { loginSchema } from "@/lib/validation"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Loader2, Mail } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { Link } from "react-router-dom"
 import type { z } from "zod"
 
 type LoginFormValues = z.infer<typeof loginSchema>
 
-const DEMO_ROLES: DemoRole[] = ["admin", "manager", "agent"]
+const DEMO_ROLES: { role: DemoRole; text: string }[] = [
+  { role: "admin", text: "Approves listings, runs the team and the settings" },
+  { role: "manager", text: "Approves listings, sees every client and viewing" },
+  { role: "agent", text: "Works on their own listings and clients" },
+]
 
 export default function LoginForm() {
   const { isPending, login } = useLogin()
@@ -37,14 +40,13 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-9">
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
         <TextField
           control={control}
           name="email"
           id="login-email"
-          label="Email address"
-          icon={Mail}
+          label="Email"
           type="email"
           autoComplete="email"
           placeholder="you@agency.com"
@@ -56,14 +58,10 @@ export default function LoginForm() {
           name="password"
           id="login-password"
           label="Password"
-          placeholder="••••••••"
           autoComplete="current-password"
           required
           labelAddon={
-            <Link
-              to="/forgot-password"
-              className="text-xs font-medium text-primary transition-colors hover:text-primary/80"
-            >
+            <Link to="/forgot-password" className="text-[15px] text-link">
               Forgot password?
             </Link>
           }
@@ -72,40 +70,36 @@ export default function LoginForm() {
         <Button
           type="submit"
           size="lg"
-          className="h-11 w-full cursor-pointer font-medium shadow-sm"
+          className="mt-1 w-full"
           disabled={isPending}
         >
-          {isPending ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Signing in…
-            </>
-          ) : (
-            "Sign in"
-          )}
+          {isPending ? "Signing in…" : "Sign in"}
         </Button>
       </form>
 
       {/* One click per role for recruiters */}
-      <section className="border-t pt-5">
-        <p className="text-sm font-medium">Try the demo</p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          Shared test data. Each role sees what it would in a real agency.
-        </p>
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {DEMO_ROLES.map((role) => (
-            <Button
-              key={role}
-              type="button"
-              variant="outline"
-              className="capitalize"
-              disabled={isPending}
-              onClick={() => signInAs(role)}
-            >
-              {role}
-            </Button>
+      <section>
+        <h2 className="text-2xl">Look around without a password</h2>
+        <ul className="mt-3">
+          {DEMO_ROLES.map(({ role, text }) => (
+            <li key={role} className="border-t">
+              <button
+                type="button"
+                disabled={isPending}
+                onClick={() => signInAs(role)}
+                className="flex w-full items-center justify-between gap-5 py-3 text-left disabled:opacity-50"
+              >
+                <span>
+                  <span className="block font-heading text-[21px] capitalize">
+                    {role}
+                  </span>
+                  <span className="text-muted-foreground">{text}</span>
+                </span>
+                <span className="text-link">Enter</span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     </div>
   )

@@ -50,7 +50,7 @@ export default function ControlledField<T extends FieldValues>({
           {children(field, fieldState)}
 
           {description && (
-            <FieldDescription className="text-xs">
+            <FieldDescription className="text-[15px]">
               {description}
             </FieldDescription>
           )}

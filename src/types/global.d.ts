@@ -1,4 +1,3 @@
-import type { LucideIcon } from "lucide-react"
 import type { HTMLInputTypeAttribute, ReactNode } from "react"
 import type {
   Control,
@@ -48,7 +47,6 @@ export type TextFieldProps<T extends FieldValues> = Omit<
 > & {
   placeholder?: string
   type?: HTMLInputTypeAttribute
-  icon?: LucideIcon
   autoComplete?: string
 }
 
@@ -76,7 +74,6 @@ export interface SelectFieldProps<T extends FieldValues> {
   label: string
   options: SelectOption[]
   placeholder?: string
-  icon?: LucideIcon
   required?: boolean
   optional?: boolean
 }

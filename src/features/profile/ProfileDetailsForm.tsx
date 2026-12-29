@@ -4,7 +4,6 @@ import TextField from "@/components/form-components/TextField"
 import { profileFormSchema, type ProfileFormValues } from "@/lib/validation"
 import type { UserProfile } from "@/types/database"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Briefcase, Phone } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { useUpdateProfile } from "./useUpdateProfile"
 
@@ -48,7 +47,6 @@ export default function ProfileDetailsForm({
               name="phone"
               id="profile-phone"
               label="Phone"
-              icon={Phone}
               type="tel"
               autoComplete="tel"
               placeholder="+971 50 000 0000"
@@ -59,7 +57,6 @@ export default function ProfileDetailsForm({
               name="specialization"
               id="profile-specialization"
               label="Specialization"
-              icon={Briefcase}
               placeholder="Residential sales"
               optional
             />

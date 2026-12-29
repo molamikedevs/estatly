@@ -4,7 +4,6 @@ import TagField from "@/components/form-components/TagField"
 import TextField from "@/components/form-components/TextField"
 import { propertyTypes } from "@/lib/constants"
 import type { Client } from "@/types/database"
-import { Banknote, Globe, Mail, Phone, User as UserIcon } from "lucide-react"
 import { useClientForm } from "./useClientForm"
 
 interface ClientFormProps {
@@ -34,7 +33,6 @@ export default function ClientForm({ client, onClose }: ClientFormProps) {
             name="full_name"
             id="full_name"
             label="Full name"
-            icon={UserIcon}
             placeholder="Omar Al-Rashid"
             required
           />
@@ -43,7 +41,6 @@ export default function ClientForm({ client, onClose }: ClientFormProps) {
             name="email"
             id="email"
             label="Email"
-            icon={Mail}
             type="email"
             placeholder="client@email.com"
             required
@@ -54,7 +51,6 @@ export default function ClientForm({ client, onClose }: ClientFormProps) {
               name="phone"
               id="phone"
               label="Phone"
-              icon={Phone}
               type="tel"
               placeholder="+971 50 000 0000"
               optional
@@ -64,7 +60,6 @@ export default function ClientForm({ client, onClose }: ClientFormProps) {
               name="nationality"
               id="nationality"
               label="Nationality"
-              icon={Globe}
               placeholder="Emirati"
               optional
             />
@@ -79,7 +74,6 @@ export default function ClientForm({ client, onClose }: ClientFormProps) {
               name="budget_min"
               id="budget_min"
               label="Budget min (AED)"
-              icon={Banknote}
               type="number"
               placeholder="500000"
               optional
@@ -89,7 +83,6 @@ export default function ClientForm({ client, onClose }: ClientFormProps) {
               name="budget_max"
               id="budget_max"
               label="Budget max (AED)"
-              icon={Banknote}
               type="number"
               placeholder="2000000"
               optional

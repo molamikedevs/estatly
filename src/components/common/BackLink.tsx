@@ -1,5 +1,4 @@
-import { ArrowLeft } from "lucide-react"
-import { useNavigate } from "react-router-dom"
+import { Link } from "react-router-dom"
 
 interface BackLinkProps {
   route: string
@@ -7,14 +6,9 @@ interface BackLinkProps {
 }
 
 export default function BackLink({ route, label }: BackLinkProps) {
-  const navigate = useNavigate()
   return (
-    <button
-      onClick={() => navigate(`${route}`)}
-      className="flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-    >
-      <ArrowLeft className="h-4 w-4" />
+    <Link to={route} className="inline-block text-link">
       {label}
-    </button>
+    </Link>
   )
 }

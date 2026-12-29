@@ -1,5 +1,3 @@
-import { Eye, EyeOff } from "lucide-react"
-
 export default function PasswordToggle({
   visible,
   onToggle,
@@ -12,9 +10,9 @@ export default function PasswordToggle({
       type="button"
       onClick={onToggle}
       aria-label={visible ? "Hide password" : "Show password"}
-      className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      className="absolute inset-y-0 right-0 text-link"
     >
-      {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+      {visible ? "Hide" : "Show"}
     </button>
   )
 }

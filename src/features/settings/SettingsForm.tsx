@@ -4,7 +4,6 @@ import SelectField from "@/components/form-components/SelectField"
 import TextField from "@/components/form-components/TextField"
 import { durationOptions } from "@/lib/constants"
 import type { Settings } from "@/types/database"
-import { Building2, Clock, Mail, Percent, Phone } from "lucide-react"
 import { useSettingsForm } from "./useSettingsForm"
 
 export default function SettingsForm({ settings }: { settings: Settings }) {
@@ -23,7 +22,6 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
             name="name"
             id="agency-name"
             label="Agency name"
-            icon={Building2}
             required
           />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -32,7 +30,6 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
               name="contact_email"
               id="agency-email"
               label="Contact email"
-              icon={Mail}
               type="email"
               placeholder="office@agency.ae"
               optional
@@ -42,7 +39,6 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
               name="contact_phone"
               id="agency-phone"
               label="Contact phone"
-              icon={Phone}
               type="tel"
               placeholder="+971 4 000 0000"
               optional
@@ -60,7 +56,6 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
               name="commission_rate"
               id="commission-rate"
               label="Rate (%)"
-              icon={Percent}
               type="number"
               placeholder="2"
               required
@@ -78,7 +73,6 @@ export default function SettingsForm({ settings }: { settings: Settings }) {
               name="default_viewing_duration"
               id="viewing-duration"
               label="Default length"
-              icon={Clock}
               options={durationOptions}
               required
             />

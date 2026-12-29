@@ -30,7 +30,7 @@ export default function UserAvatar({
   return (
     <Avatar className={cn(sizeMap[size], className)}>
       <AvatarImage src={src ?? undefined} alt={displayName} />
-      <AvatarFallback className="bg-gradient-to-br from-primary to-primary/70 font-semibold text-primary-foreground">
+      <AvatarFallback className="font-heading text-foreground">
         {getInitials(displayName) || "U"}
       </AvatarFallback>
     </Avatar>

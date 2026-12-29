@@ -11,14 +11,6 @@ import { FieldGroup } from "@/components/ui/field"
 import { usePropertyForm } from "@/features/properties/usePropertyForm"
 import { DESC_MAX, LISTING_TYPE_OPTIONS, propertyTypes } from "@/lib/constants"
 import type { Property } from "@/types/database"
-import {
-  Banknote,
-  Bath,
-  BedDouble,
-  Building2,
-  MapPin,
-  Ruler,
-} from "lucide-react"
 import { Controller } from "react-hook-form"
 
 interface PropertyFormProps {
@@ -100,7 +92,6 @@ export default function PropertyForm({ property, onClose }: PropertyFormProps) {
                 name="price"
                 id="price"
                 label="Price (AED)"
-                icon={Banknote}
                 type="number"
                 placeholder="145000"
                 required
@@ -110,7 +101,6 @@ export default function PropertyForm({ property, onClose }: PropertyFormProps) {
                 name="size_sqm"
                 id="size"
                 label="Size (m²)"
-                icon={Ruler}
                 type="number"
                 placeholder="110.5"
                 required
@@ -123,7 +113,6 @@ export default function PropertyForm({ property, onClose }: PropertyFormProps) {
                 name="bedrooms"
                 id="bedrooms"
                 label="Bedrooms"
-                icon={BedDouble}
                 type="number"
                 placeholder="2"
                 required
@@ -133,7 +122,6 @@ export default function PropertyForm({ property, onClose }: PropertyFormProps) {
                 name="bathrooms"
                 id="bathrooms"
                 label="Bathrooms"
-                icon={Bath}
                 type="number"
                 placeholder="2"
                 required
@@ -172,7 +160,6 @@ export default function PropertyForm({ property, onClose }: PropertyFormProps) {
                 name="city"
                 id="city"
                 label="City"
-                icon={Building2}
                 placeholder="Dubai"
                 required
               />
@@ -181,7 +168,6 @@ export default function PropertyForm({ property, onClose }: PropertyFormProps) {
                 name="neighborhood"
                 id="neighborhood"
                 label="Neighborhood"
-                icon={MapPin}
                 placeholder="Dubai Marina"
                 required
               />
@@ -192,7 +178,6 @@ export default function PropertyForm({ property, onClose }: PropertyFormProps) {
               name="address"
               id="address"
               label="Full address"
-              icon={MapPin}
               placeholder="Marina Gate Tower 1, Dubai Marina"
               required
             />

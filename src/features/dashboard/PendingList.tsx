@@ -34,7 +34,7 @@ export default function PendingList({
                     <p className="truncate font-medium">{property.title}</p>
                     <p className="truncate text-sm text-muted-foreground">
                       {property.agent?.full_name ?? "No agent"} ·{" "}
-                      <span className="text-highlight tabular-nums">
+                      <span className="tabular-nums">
                         {formatPrice(property.price, property.listing_type)}
                       </span>
                     </p>
@@ -46,10 +46,7 @@ export default function PendingList({
           </ul>
 
           {hidden > 0 && (
-            <Link
-              to="/properties"
-              className="mt-3 inline-block text-sm font-medium text-primary hover:underline"
-            >
+            <Link to="/properties" className="mt-3 inline-block text-link">
               {hidden} more in Properties
             </Link>
           )}

@@ -60,7 +60,7 @@ export default function ClientCard({
         <dt className="sr-only">Looking for</dt>
         <dd className="truncate">{describeWants(client)}</dd>
         <dt className="sr-only">Budget</dt>
-        <dd className="font-medium text-highlight tabular-nums">
+        <dd className="font-medium tabular-nums">
           {formatBudgetRange(client.budget_min, client.budget_max)}
         </dd>
       </dl>

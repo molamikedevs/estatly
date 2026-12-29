@@ -12,10 +12,7 @@ import { useDashboard } from "./useDashboard"
 import ViewingList from "./ViewingList"
 
 const viewAllLink = (
-  <Link
-    to="/viewings"
-    className="shrink-0 text-sm font-medium text-primary hover:underline"
-  >
+  <Link to="/viewings" className="shrink-0 text-link">
     View all
   </Link>
 )
@@ -27,7 +24,7 @@ export default function DashboardLayout() {
   return (
     <div className="min-w-0 space-y-6">
       <PageHeader
-        title="Dashboard"
+        title="Today"
         subText={
           isAgent ? "Your listings, clients and viewings" : "Agency overview"
         }

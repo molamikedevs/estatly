@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
-import { Plus, X } from "lucide-react"
+import { X } from "lucide-react"
 import { useState } from "react"
 
 interface TagInputProps {
@@ -49,16 +49,15 @@ export default function TagInput({
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="h-10 pr-10"
+          className="pr-14"
         />
         <button
           type="button"
           onClick={addTag}
           disabled={!draft.trim()}
-          className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40"
-          aria-label="Add"
+          className="absolute inset-y-0 right-0 text-link disabled:opacity-40"
         >
-          <Plus className="h-4 w-4" />
+          Add
         </button>
       </div>
 
