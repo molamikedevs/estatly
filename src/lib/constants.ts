@@ -50,37 +50,25 @@ export const CLIENT_STAGES: {
   { status: "inactive", label: "Inactive", color: "var(--muted-foreground)" },
 ]
 
-// Listing lifecycle order and colors: the dashboard chart
-export const PROPERTY_STATUSES: {
-  status: PropertyStatus
-  label: string
-  color: string
-}[] = [
-  {
-    status: "pending-approval",
-    label: "Pending approval",
-    color: "var(--status-pending)",
-  },
-  { status: "published", label: "Published", color: "var(--status-published)" },
-  {
-    status: "under-offer",
-    label: "Under offer",
-    color: "var(--status-under-offer)",
-  },
-  { status: "rented", label: "Rented", color: "var(--status-rented)" },
-  { status: "sold", label: "Sold", color: "var(--status-sold)" },
-]
-
-export const PROPERTY_STATUS: Record<
-  PropertyStatus,
-  { label: string; tone: string }
-> = {
-  published: { label: "Published", tone: "text-success" },
-  "pending-approval": { label: "Pending approval", tone: "text-warning" },
-  "under-offer": { label: "Under offer", tone: "text-info" },
-  sold: { label: "Sold", tone: "text-muted-foreground" },
-  rented: { label: "Rented", tone: "text-muted-foreground" },
+export const PROPERTY_STATUS_LABELS: Record<PropertyStatus, string> = {
+  "pending-approval": "Waiting for approval",
+  published: "Published",
+  "under-offer": "Under offer",
+  rented: "Rented",
+  sold: "Sold",
 }
+
+// Clients can only visit listings that are live
+export const BOOKABLE_STATUSES: PropertyStatus[] = ["published", "under-offer"]
+
+// Listing lifecycle order and colors: the dashboard chart
+export const PROPERTY_STATUSES = (
+  Object.keys(PROPERTY_STATUS_LABELS) as PropertyStatus[]
+).map((status) => ({
+  status,
+  label: PROPERTY_STATUS_LABELS[status],
+  color: "var(--foreground)",
+}))
 
 // Viewing lengths in minutes, as strings for select fields
 export const DURATIONS = ["15", "30", "45", "60", "90"] as const

@@ -7,11 +7,13 @@ import { usePropertyOptions } from "./usePropertyOptions"
 import { useViewingForm } from "./useViewingForm"
 
 interface ViewingFormProps {
+  /** Already chosen when the form opens from a property page */
+  propertyId?: number
   onClose: () => void
 }
 
-export default function ViewingForm({ onClose }: ViewingFormProps) {
-  const { form, isPending, onSubmit } = useViewingForm({ onClose })
+export default function ViewingForm({ propertyId, onClose }: ViewingFormProps) {
+  const { form, isPending, onSubmit } = useViewingForm({ propertyId, onClose })
   const { control } = form
 
   // Filtered on the server, shaped into options in the hooks
@@ -56,8 +58,6 @@ export default function ViewingForm({ onClose }: ViewingFormProps) {
               name="scheduled_at"
               id="scheduled_at"
               label="Date and time"
-              withTime
-              disablePast
               required
             />
             <SelectField

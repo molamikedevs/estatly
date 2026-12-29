@@ -13,6 +13,8 @@ export function useDeleteProperty() {
       queryClient.invalidateQueries({ queryKey: ["properties"] })
       queryClient.invalidateQueries({ queryKey: ["dashboard"] })
       queryClient.invalidateQueries({ queryKey: ["team"] })
+      // Its viewings are deleted with it
+      queryClient.invalidateQueries({ queryKey: ["viewings"] })
     },
 
     onError: (err) => toast.error(err.message),

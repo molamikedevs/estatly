@@ -1,10 +1,8 @@
 import { Button } from "@/components/ui/button"
 import { IMAGE_TYPES, MAX_IMAGE_SIZE } from "@/lib/constants"
 import { resizeImage } from "@/lib/resizeImage"
-import { cn } from "@/lib/utils"
 import type { GalleryImage } from "@/types/database"
-import { ImagePlus, Loader2, Star, X } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 import { toast } from "sonner"
 
 const MAX_IMAGES = 10
@@ -20,21 +18,6 @@ export default function GalleryUploader({
 }: GalleryUploaderProps) {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [isProcessing, setIsProcessing] = useState(false)
-
-  // Track the latest images so unmount cleanup sees every blob URL,
-  // not just the ones that existed on first render.
-  const latestRef = useRef(value)
-  useEffect(() => {
-    latestRef.current = value
-  }, [value])
-
-  useEffect(() => {
-    return () => {
-      latestRef.current.forEach((img) => {
-        if (img.file) URL.revokeObjectURL(img.url)
-      })
-    }
-  }, [])
 
   async function handleFiles(e: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files ?? [])
@@ -68,6 +51,8 @@ export default function GalleryUploader({
         processed.push({
           id: crypto.randomUUID(),
           file: optimized,
+          // A temporary link to show the photo before it is uploaded. The
+          // browser frees it when it is removed or the tab closes
           url: URL.createObjectURL(optimized),
         })
       }
@@ -91,114 +76,82 @@ export default function GalleryUploader({
     onChange([target, ...value.filter((img) => img.id !== id)])
   }
 
-  const atLimit = value.length >= MAX_IMAGES
+  const [cover, ...others] = value
 
   return (
-    <div className="space-y-3">
-      {/* Upload trigger */}
-      <div
-        className={cn(
-          "rounded-xl border border-dashed border-border bg-muted/30 p-4",
-          atLimit && "opacity-60"
-        )}
-      >
-        <div className="flex items-center gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-background">
-            <ImagePlus className="h-5 w-5" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium">
-              Property images{" "}
-              <span className="text-xs font-normal text-muted-foreground tabular-nums">
-                ({value.length}/{MAX_IMAGES})
-              </span>
-            </p>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              JPG, PNG or WebP. The first image is the cover.
+    <div>
+      {cover && (
+        <>
+          <div className="relative">
+            <img src={cover.url} alt="" className="h-56 w-full object-cover" />
+            <p className="absolute bottom-0 left-0 bg-muted pt-2 pr-4 font-medium">
+              Cover photo
             </p>
           </div>
-          <Button
+          <button
             type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={isProcessing || atLimit}
-            className="h-8 shrink-0 gap-1.5 text-xs"
+            onClick={() => removeImage(cover.id)}
+            className="mt-2 text-link"
           >
-            {isProcessing ? (
-              <>
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                Optimizing…
-              </>
-            ) : (
-              <>
-                <ImagePlus className="h-3.5 w-3.5" />
-                Add images
-              </>
-            )}
-          </Button>
-        </div>
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept={IMAGE_TYPES.join(",")}
-          multiple
-          className="hidden"
-          onChange={handleFiles}
-        />
-      </div>
-
-      {/* Thumbnails grid */}
-      {value.length > 0 && (
-        <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
-          {value.map((img, index) => (
-            <div
-              key={img.id}
-              className="group relative aspect-[4/3] overflow-hidden rounded-lg border bg-muted"
-            >
-              <img
-                src={img.url}
-                alt={`Property image ${index + 1}`}
-                className="h-full w-full object-cover"
-              />
-
-              {/* Cover badge */}
-              {index === 0 && (
-                <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[9px] font-semibold text-primary-foreground shadow-sm">
-                  <Star className="h-2.5 w-2.5 fill-current" />
-                  Cover
-                </span>
-              )}
-
-              {/* Actions: always visible on touch, on hover/focus from sm up */}
-              <div className="absolute top-1.5 right-1.5 flex gap-1 transition-opacity focus-within:opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
-                {index !== 0 && (
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="secondary"
-                    onClick={() => makeCover(img.id)}
-                    className="h-7 w-7 shadow-sm"
-                    aria-label="Set as cover"
-                  >
-                    <Star className="h-3.5 w-3.5" />
-                  </Button>
-                )}
-                <Button
-                  type="button"
-                  size="icon"
-                  variant="destructive"
-                  onClick={() => removeImage(img.id)}
-                  className="h-7 w-7 shadow-sm"
-                  aria-label="Remove image"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </Button>
-              </div>
-            </div>
-          ))}
-        </div>
+            Remove
+          </button>
+        </>
       )}
+
+      <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-4">
+        {others.map((image, i) => (
+          <li key={image.id}>
+            <img
+              src={image.url}
+              alt={`Photo ${i + 2}`}
+              className="h-24 w-full object-cover"
+            />
+            <div className="mt-1.5 flex justify-between text-[15px]">
+              <button
+                type="button"
+                onClick={() => makeCover(image.id)}
+                className="text-link"
+              >
+                Use as cover
+              </button>
+              <button
+                type="button"
+                onClick={() => removeImage(image.id)}
+                className="text-link"
+              >
+                Remove
+              </button>
+            </div>
+          </li>
+        ))}
+
+        {value.length < MAX_IMAGES && (
+          <li>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={isProcessing}
+              className="h-24 w-full"
+            >
+              {isProcessing ? "Adding…" : "Add photos"}
+            </Button>
+          </li>
+        )}
+      </ul>
+
+      <p className="mt-4 text-muted-foreground">
+        JPG, PNG or WebP. {value.length} of {MAX_IMAGES} photos.
+      </p>
+
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept={IMAGE_TYPES.join(",")}
+        multiple
+        className="hidden"
+        onChange={handleFiles}
+      />
     </div>
   )
 }

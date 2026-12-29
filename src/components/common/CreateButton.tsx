@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { useState, type ReactNode } from "react"
 import FormSheet from "../form-components/FormSheet"
 
-type CreateButtonSize = "sm" | "md" | "lg"
+type CreateButtonSize = "sm" | "md"
 
 interface CreateButtonProps {
   label: string
@@ -30,11 +30,7 @@ export default function CreateButton({
   return (
     <>
       <PageAction>
-        {/* A link on phones, a button when there is room */}
-        <Button
-          onClick={() => setOpen(true)}
-          className="max-lg:bg-transparent max-lg:px-0 max-lg:text-link"
-        >
+        <Button variant="page" onClick={() => setOpen(true)}>
           {label}
         </Button>
       </PageAction>

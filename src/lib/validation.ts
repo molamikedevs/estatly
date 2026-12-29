@@ -160,11 +160,13 @@ export const propertyFormSchema = z.object({
   bathrooms: wholeNumberText("Enter a whole number, 0 or more"),
   size_sqm: numberText("Enter a valid size"),
 
-  // The year picker stores an ISO date; empty means not set
+  // Optional, so empty is allowed
   year_built: z.string().refine((v) => {
-    if (v === "") return true
-    const year = new Date(v).getFullYear()
-    return !Number.isNaN(year) && year >= 1800 && year <= CURRENT_YEAR
+    const year = Number(v)
+    return (
+      v === "" ||
+      (Number.isInteger(year) && year >= 1800 && year <= CURRENT_YEAR)
+    )
   }, `Enter a year between 1800 and ${CURRENT_YEAR}`),
 
   city: z.string().min(2, "City is required").max(80, "City name is too long"),
@@ -200,8 +202,7 @@ export const propertySchema = propertyFormSchema.transform(
     bedrooms: Number(bedrooms),
     bathrooms: Number(bathrooms),
     size_sqm: Number(size_sqm),
-    // The column holds the year. Number(isoDate) was NaN, saved as null
-    year_built: year_built ? new Date(year_built).getFullYear() : null,
+    year_built: year_built ? Number(year_built) : null,
   })
 )
 

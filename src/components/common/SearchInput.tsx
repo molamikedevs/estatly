@@ -52,7 +52,7 @@ export default function SearchInput() {
       placeholder={PLACEHOLDER}
       aria-label={PLACEHOLDER}
       enterKeyHint="search"
-      className="sm:w-72"
+      className="max-sm:order-last sm:w-72"
     />
   )
 }

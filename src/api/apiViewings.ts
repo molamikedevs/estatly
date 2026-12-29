@@ -1,4 +1,4 @@
-import { RESCHEDULABLE_STATUSES } from "@/lib/constants"
+import { BOOKABLE_STATUSES, RESCHEDULABLE_STATUSES } from "@/lib/constants"
 import { ConflictError, ForbiddenError, toRequestError } from "@/lib/errors"
 import action from "@/lib/handler/action"
 import { cleanSearch } from "@/lib/helpers"
@@ -13,14 +13,10 @@ import {
 import type {
   Client,
   Property,
-  PropertyStatus,
   Viewing,
   ViewingStatus,
   ViewingsQueryParams,
 } from "@/types/database"
-
-// Listings a client can still visit: not sold, rented or waiting for approval
-const BOOKABLE_STATUSES: PropertyStatus[] = ["published", "under-offer"]
 
 // For the property picker in the viewing form
 export async function getBookablePropertiesApi(): Promise<

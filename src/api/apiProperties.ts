@@ -163,8 +163,7 @@ export async function incrementPropertyViewsApi(id: number): Promise<number> {
 }
 
 export async function deletePropertyApi(id: number) {
-  // A listing with viewings fails here (23503): toRequestError turns that
-  // into "This property is linked to other records"
+  // The database deletes the listing's viewings too (on delete cascade)
   const { data, error } = await supabase
     .from("properties")
     .delete()

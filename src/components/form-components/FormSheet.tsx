@@ -8,7 +8,7 @@ import {
 import { cn } from "@/lib/utils"
 import type { ReactNode } from "react"
 
-type FormSheetSize = "sm" | "md" | "lg"
+type FormSheetSize = "sm" | "md"
 
 /**
  * Width presets, kept as a small named set so call sites don't pass
@@ -18,7 +18,6 @@ type FormSheetSize = "sm" | "md" | "lg"
 const sizeClasses: Record<FormSheetSize, string> = {
   sm: "sm:max-w-lg",
   md: "sm:!w-[50vw] sm:!max-w-[680px]", // clients
-  lg: "sm:!w-[50vw] sm:!max-w-[720px]", // properties
 }
 
 interface FormSheetProps {

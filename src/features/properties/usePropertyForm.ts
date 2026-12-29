@@ -5,6 +5,7 @@ import type { Property } from "@/types/database"
 import type { PropertyFormValues } from "@/types/global"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
+import { useNavigate } from "react-router-dom"
 
 const EMPTY_VALUES: PropertyFormValues = {
   title: "",
@@ -36,7 +37,7 @@ function toFormValues(p: Property): PropertyFormValues {
     bedrooms: String(p.bedrooms),
     bathrooms: String(p.bathrooms),
     size_sqm: String(p.size_sqm),
-    year_built: p.year_built ? new Date(p.year_built, 0, 1).toISOString() : "",
+    year_built: p.year_built ? String(p.year_built) : "",
     gallery_images: (p.gallery_images ?? []).map((url) => ({
       id: crypto.randomUUID(),
       url,
@@ -50,14 +51,13 @@ function toFormValues(p: Property): PropertyFormValues {
   }
 }
 
-interface UsePropertyFormParams {
-  property?: Property
-  onClose: () => void
-}
-
-export function usePropertyForm({ property, onClose }: UsePropertyFormParams) {
+export function usePropertyForm(property?: Property) {
+  const navigate = useNavigate()
   const { updateProperty, isPending: isUpdating } = useUpdateProperty()
   const { createProperty, isPending: isCreating } = useCreateProperty()
+
+  // Where Back, Cancel and a finished save all go
+  const backTo = property ? `/properties/${property.id}` : "/properties"
 
   const form = useForm<PropertyFormValues>({
     resolver: zodResolver(propertyFormSchema),
@@ -67,17 +67,11 @@ export function usePropertyForm({ property, onClose }: UsePropertyFormParams) {
   })
 
   const onSubmit = form.handleSubmit((values) => {
-    if (property) {
-      updateProperty({ id: property.id, values }, { onSuccess: onClose })
-    } else {
-      createProperty(values, { onSuccess: onClose })
-    }
+    const options = { onSuccess: () => navigate(backTo) }
+
+    if (property) updateProperty({ id: property.id, values }, options)
+    else createProperty(values, options)
   })
 
-  return {
-    form,
-    isEdit: Boolean(property),
-    isPending: isCreating || isUpdating,
-    onSubmit,
-  }
+  return { form, isPending: isCreating || isUpdating, onSubmit, backTo }
 }

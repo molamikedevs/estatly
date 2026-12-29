@@ -4,7 +4,7 @@ import { shouldRetry } from "@/lib/errors"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import { lazy, Suspense } from "react"
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom"
 
 import Loader from "@/components/common/Loader"
 import AppLayout from "@/components/layout/AppLayout"
@@ -16,6 +16,8 @@ const ResetPassword = lazy(() => import("@/pages/ResetPassword"))
 const Dashboard = lazy(() => import("@/pages/Dashboard"))
 const Properties = lazy(() => import("@/pages/Properties"))
 const Property = lazy(() => import("@/pages/Property"))
+const PropertyNew = lazy(() => import("@/pages/PropertyNew"))
+const PropertyEdit = lazy(() => import("@/pages/PropertyEdit"))
 const Clients = lazy(() => import("@/pages/Clients"))
 const Viewings = lazy(() => import("@/pages/Viewings"))
 const Profile = lazy(() => import("@/pages/Profile"))
@@ -90,6 +92,21 @@ export default function App() {
                     <Managers />
                   </RoleProtected>
                 }
+              />
+            </Route>
+
+            {/* PROTECTED, without the menu: a long form needs the space */}
+            <Route
+              element={
+                <ProtectedRoute>
+                  <Outlet />
+                </ProtectedRoute>
+              }
+            >
+              <Route path="/properties/new" element={<PropertyNew />} />
+              <Route
+                path="/properties/:propertyId/edit"
+                element={<PropertyEdit />}
               />
             </Route>
 

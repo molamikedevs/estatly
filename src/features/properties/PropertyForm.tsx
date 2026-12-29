@@ -1,219 +1,46 @@
-import DatePickerField from "@/components/common/DatePickerField"
+import BackLink from "@/components/common/BackLink"
 import GalleryUploader from "@/components/common/GalleryUploader"
-import { FormFooter } from "@/components/form-components/FormFooter"
-import FormSection from "@/components/form-components/FormSection"
+import PageTitle from "@/components/common/PageTitle"
 import SelectField from "@/components/form-components/SelectField"
 import SwitchField from "@/components/form-components/SwitchField"
 import TagField from "@/components/form-components/TagField"
 import TextareaField from "@/components/form-components/TextareaField"
 import TextField from "@/components/form-components/TextField"
-import { FieldGroup } from "@/components/ui/field"
-import { usePropertyForm } from "@/features/properties/usePropertyForm"
+import { Button } from "@/components/ui/button"
 import { DESC_MAX, LISTING_TYPE_OPTIONS, propertyTypes } from "@/lib/constants"
 import type { Property } from "@/types/database"
-import { Controller } from "react-hook-form"
+import { Controller, useWatch } from "react-hook-form"
+import { Link } from "react-router-dom"
+import { usePropertyForm } from "./usePropertyForm"
 
-interface PropertyFormProps {
-  // No property: add mode. A property: edit mode
-  property?: Property
-  onClose: () => void
-}
-
-// One form for add and edit: both change the same fields
-export default function PropertyForm({ property, onClose }: PropertyFormProps) {
-  const { form, isEdit, isPending, onSubmit } = usePropertyForm({
-    property,
-    onClose,
-  })
+// A full page. No property: add a new one. With a property: edit it
+export default function PropertyForm({ property }: { property?: Property }) {
+  const { form, isPending, onSubmit, backTo } = usePropertyForm(property)
   const { control } = form
+  const listingType = useWatch({ control, name: "listing_type" })
+  const title = property ? "Edit property" : "Add a property"
 
   return (
     <form
       onSubmit={onSubmit}
       noValidate
-      className="flex flex-1 flex-col overflow-hidden"
+      className="mx-auto min-h-svh max-w-[1440px] lg:grid lg:grid-cols-[420px_minmax(0,1fr)]"
     >
-      <div className="flex-1 scrollbar-thin space-y-6 overflow-y-auto px-6 py-6">
-        {/* ─── Basic information ─────────────────────── */}
-        <FormSection
-          title="Basic information"
-          description="Title, description, and how the property is listed."
-        >
-          <FieldGroup className="space-y-5">
-            <TextField
-              control={control}
-              name="title"
-              id="title"
-              label="Title"
-              placeholder="Modern 2BR Apartment in Dubai Marina"
-              required
-            />
+      <PageTitle title={title} />
 
-            <TextareaField
-              control={control}
-              name="description"
-              id="description"
-              label="Description"
-              placeholder="Describe the property's standout qualities, location, and lifestyle."
-              maxLength={DESC_MAX}
-              required
-            />
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <SelectField
-                control={control}
-                name="listing_type"
-                id="listing_type"
-                label="Listing type"
-                options={LISTING_TYPE_OPTIONS}
-                required
-              />
-              <SelectField
-                control={control}
-                name="property_type"
-                id="property_type"
-                label="Property type"
-                options={propertyTypes}
-                required
-              />
-            </div>
-          </FieldGroup>
-        </FormSection>
-
-        {/* ─── Pricing & specifications ──────────────── */}
-        <FormSection
-          title="Pricing & specifications"
-          description="Price, size, and the key specs buyers filter by."
-        >
-          <FieldGroup className="space-y-5">
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <TextField
-                control={control}
-                name="price"
-                id="price"
-                label="Price (AED)"
-                type="number"
-                placeholder="145000"
-                required
-              />
-              <TextField
-                control={control}
-                name="size_sqm"
-                id="size"
-                label="Size (m²)"
-                type="number"
-                placeholder="110.5"
-                required
-              />
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-              <TextField
-                control={control}
-                name="bedrooms"
-                id="bedrooms"
-                label="Bedrooms"
-                type="number"
-                placeholder="2"
-                required
-              />
-              <TextField
-                control={control}
-                name="bathrooms"
-                id="bathrooms"
-                label="Bathrooms"
-                type="number"
-                placeholder="2"
-                required
-              />
-              <DatePickerField
-                control={control}
-                name="year_built"
-                id="year"
-                label="Year built"
-                fromYear={1800}
-                toYear={new Date().getFullYear()}
-                disableFuture
-                optional
-              />
-            </div>
-
-            <SwitchField
-              control={control}
-              name="furnished"
-              id="furnished"
-              label="Furnished"
-              description="Does the property come with furniture?"
-            />
-          </FieldGroup>
-        </FormSection>
-
-        {/* ─── Location ──────────────────────────────── */}
-        <FormSection
-          title="Location"
-          description="Where the property is located."
-        >
-          <FieldGroup className="space-y-5">
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <TextField
-                control={control}
-                name="city"
-                id="city"
-                label="City"
-                placeholder="Dubai"
-                required
-              />
-              <TextField
-                control={control}
-                name="neighborhood"
-                id="neighborhood"
-                label="Neighborhood"
-                placeholder="Dubai Marina"
-                required
-              />
-            </div>
-
-            <TextField
-              control={control}
-              name="address"
-              id="address"
-              label="Full address"
-              placeholder="Marina Gate Tower 1, Dubai Marina"
-              required
-            />
-          </FieldGroup>
-        </FormSection>
-
-        {/* ─── Features & amenities ──────────────────── */}
-        <FormSection
-          title="Features & amenities"
-          description="Highlight what makes the property stand out."
-        >
-          <FieldGroup className="space-y-5">
-            <TagField
-              control={control}
-              name="features"
-              label="Features"
-              description="Property characteristics, e.g. Balcony, Marina View"
-              placeholder="Add a feature and press Enter"
-            />
-            <TagField
-              control={control}
-              name="amenities"
-              label="Amenities"
-              description="Building facilities, e.g. Swimming Pool, Gym"
-              placeholder="Add an amenity and press Enter"
-            />
-          </FieldGroup>
-        </FormSection>
-
-        {/* ─── Images ────────────────────────────────── */}
-        <FormSection
-          title="Images"
-          description="Upload photos for the listing gallery. The first photo is the cover."
-        >
-          {/* Controller: GalleryUploader is a custom input, so RHF wires it up
-              through value and onChange instead of a ref */}
+      <div className="bg-muted px-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-8 lg:p-12">
+        <BackLink
+          route={backTo}
+          label={property ? "Back to the property" : "Back to properties"}
+        />
+        <h1 className="mt-6 lg:text-[40px]">{title}</h1>
+        {!property && (
+          <p className="mt-3">
+            It goes live after a manager or admin approves it.
+          </p>
+        )}
+        <div className="mt-8">
+          {/* Not a normal input, so Controller passes the value and onChange */}
           <Controller
             control={control}
             name="gallery_images"
@@ -221,16 +48,143 @@ export default function PropertyForm({ property, onClose }: PropertyFormProps) {
               <GalleryUploader value={field.value} onChange={field.onChange} />
             )}
           />
-        </FormSection>
+        </div>
       </div>
 
-      <FormFooter
-        canSave={!isPending}
-        isSubmitting={isPending}
-        onCancel={onClose}
-        submitLabel={isEdit ? "Save changes" : "Create property"}
-        submittingLabel={isEdit ? "Saving…" : "Creating…"}
-      />
+      <main className="space-y-10 px-5 pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))] lg:px-16 lg:py-12">
+        <section className="space-y-6">
+          <h2 className="text-2xl">About the home</h2>
+          <TextField
+            control={control}
+            name="title"
+            id="title"
+            label="Title"
+            placeholder="Two bedroom with a skyline view in Dubai Marina"
+          />
+          <TextareaField
+            control={control}
+            name="description"
+            id="description"
+            label="Description"
+            maxLength={DESC_MAX}
+          />
+          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            <SelectField
+              control={control}
+              name="listing_type"
+              id="listing_type"
+              label="Listing type"
+              options={LISTING_TYPE_OPTIONS}
+            />
+            <SelectField
+              control={control}
+              name="property_type"
+              id="property_type"
+              label="Property type"
+              options={propertyTypes}
+            />
+          </div>
+        </section>
+
+        <section className="space-y-6">
+          <h2 className="text-2xl">Price and size</h2>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-6 xl:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            <TextField
+              control={control}
+              name="price"
+              id="price"
+              label={
+                listingType === "rent" ? "Yearly rent (AED)" : "Price (AED)"
+              }
+              type="number"
+            />
+            <TextField
+              control={control}
+              name="size_sqm"
+              id="size"
+              label="Size (m²)"
+              type="number"
+            />
+            <TextField
+              control={control}
+              name="bedrooms"
+              id="bedrooms"
+              label="Bedrooms"
+              type="number"
+            />
+            <TextField
+              control={control}
+              name="bathrooms"
+              id="bathrooms"
+              label="Bathrooms"
+              type="number"
+            />
+          </div>
+          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            <TextField
+              control={control}
+              name="year_built"
+              id="year"
+              label="Year built"
+              type="number"
+              optional
+            />
+            <SwitchField
+              control={control}
+              name="furnished"
+              id="furnished"
+              label="Furnished"
+              description="It comes with furniture"
+            />
+          </div>
+        </section>
+
+        <section className="space-y-6">
+          <h2 className="text-2xl">Where it is</h2>
+          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1.4fr]">
+            <TextField control={control} name="city" id="city" label="City" />
+            <TextField
+              control={control}
+              name="neighborhood"
+              id="neighborhood"
+              label="Area"
+            />
+            <TextField
+              control={control}
+              name="address"
+              id="address"
+              label="Address"
+            />
+          </div>
+        </section>
+
+        <section className="space-y-6">
+          <h2 className="text-2xl">What it has</h2>
+          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            <TagField
+              control={control}
+              name="features"
+              label="Features of the home"
+              placeholder="Balcony"
+            />
+            <TagField
+              control={control}
+              name="amenities"
+              label="In the building"
+              placeholder="Swimming pool"
+            />
+          </div>
+        </section>
+
+        <div className="flex items-center justify-end gap-6">
+          <Link to={backTo} className="text-link">
+            Cancel
+          </Link>
+          <Button type="submit" size="lg" disabled={isPending}>
+            {isPending ? "Saving…" : property ? "Save changes" : "Add property"}
+          </Button>
+        </div>
+      </main>
     </form>
   )
 }

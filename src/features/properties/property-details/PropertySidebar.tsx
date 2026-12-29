@@ -1,80 +1,75 @@
-import UserAvatar from "@/components/common/UserAvatar"
-import { Button } from "@/components/ui/button"
-import { formatAmount, formatDate, getAgentLabel } from "@/lib/helpers"
+import { useSettings } from "@/hooks/useSettings"
+import { PROPERTY_STATUS_LABELS } from "@/lib/constants"
+import {
+  formatAmount,
+  formatDate,
+  formatPrice,
+  formatSize,
+  getAgentLabel,
+} from "@/lib/helpers"
 import type { Property } from "@/types/database"
-import { Mail } from "lucide-react"
-import PropertyPrice from "../PropertyPrice"
+import PropertyActions from "./PropertyActions"
 
-interface PropertySidebarProps {
-  property: Property
-  // Computed in usePropertyDetails; null until settings load
-  commission: { rate: number; amount: number } | null
-}
+export default function PropertySidebar({ property }: { property: Property }) {
+  const { settings } = useSettings()
+  const { agent } = property
 
-export default function PropertySidebar({
-  property,
-  commission,
-}: PropertySidebarProps) {
-  const isRent = property.listing_type === "rent"
-  const agent = property.agent
-  const agentName = getAgentLabel(property)
-  const views = property.views_count ?? 0
-  const mailto = agent?.email
-    ? `mailto:${agent.email}?subject=${encodeURIComponent(property.title)}`
-    : null
+  const facts: [label: string, value: string | number][] = [
+    ["Size", formatSize(property.size_sqm)],
+    ["Furnished", property.furnished ? "Yes" : "No"],
+    ["Status", PROPERTY_STATUS_LABELS[property.status]],
+    ["Listed", formatDate(property.created_at)],
+    ["Views", property.views_count],
+  ]
+  // Offices and land have no bedrooms, and the year is optional
+  if (property.year_built) facts.unshift(["Built", property.year_built])
+  if (property.bathrooms) facts.unshift(["Bathrooms", property.bathrooms])
+  if (property.bedrooms) facts.unshift(["Bedrooms", property.bedrooms])
+
+  // The agency's part of the price, at the rate set in Settings
+  if (settings) {
+    const rate = settings.commission_rate
+    facts.push([
+      `Commission, ${rate}%`,
+      formatAmount(Math.round((property.price * rate) / 100)),
+    ])
+  }
 
   return (
-    <aside className="lg:sticky lg:top-24 lg:self-start">
-      <div className="rounded-2xl border bg-card p-6">
-        <p className="text-sm text-muted-foreground">
-          {isRent ? "Yearly rent" : "Asking price"}
-        </p>
-        <PropertyPrice property={property} className="mt-1 text-4xl" />
+    <aside className="bg-muted p-5 max-lg:-mx-5 lg:p-8">
+      <p className="text-muted-foreground">
+        {property.listing_type === "rent" ? "Yearly rent" : "Asking price"}
+      </p>
+      <p className="mt-0.5 mb-5 font-heading text-[32px] leading-tight lg:text-[40px]">
+        {formatPrice(property.price, property.listing_type)}
+      </p>
 
-        {commission && (
-          <p className="mt-2 text-sm text-muted-foreground">
-            Est. agency commission{" "}
-            <span className="font-medium text-foreground tabular-nums">
-              {formatAmount(commission.amount)}
-            </span>{" "}
-            ({commission.rate}%)
-          </p>
-        )}
-
-        <div className="mt-6 flex items-center gap-3 rounded-xl bg-muted/50 p-3">
-          <UserAvatar name={agentName} src={agent?.avatar} size="md" />
-          <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">Listed by</p>
-            <p className="truncate text-sm font-semibold">{agentName}</p>
-            {agent?.email && (
-              <p className="truncate text-xs text-muted-foreground">
-                {agent.email}
-              </p>
-            )}
+      <dl>
+        {facts.map(([label, value]) => (
+          <div key={label} className="grid grid-cols-2 border-t py-2.5">
+            <dt className="text-muted-foreground">{label}</dt>
+            <dd className="font-medium">{value}</dd>
           </div>
+        ))}
+        <div className="flex items-center justify-between gap-4 border-t pt-4 pb-6">
+          <div>
+            <dt className="text-muted-foreground">Listed by</dt>
+            <dd>{getAgentLabel(property)}</dd>
+          </div>
+          {agent?.email && (
+            <dd>
+              <a
+                href={`mailto:${agent.email}?subject=${encodeURIComponent(property.title)}`}
+                className="text-link"
+              >
+                Email {agent.full_name.split(" ")[0]}
+              </a>
+            </dd>
+          )}
         </div>
+      </dl>
 
-        {mailto ? (
-          <Button asChild size="lg" className="mt-4 h-11 w-full gap-2">
-            <a href={mailto}>
-              <Mail className="h-4 w-4" />
-              Email {agent?.full_name?.split(" ")[0] ?? "agent"}
-            </a>
-          </Button>
-        ) : (
-          <p className="mt-4 text-center text-sm text-muted-foreground">
-            {property.agent_id
-              ? "Ask your manager for this agent's contact details."
-              : "No agent is assigned to this listing yet."}
-          </p>
-        )}
-
-        <p className="mt-5 text-xs text-muted-foreground">
-          Listed {formatDate(property.created_at)}. Viewed{" "}
-          <span className="tabular-nums">{views}</span>{" "}
-          {views === 1 ? "time" : "times"}.
-        </p>
-      </div>
+      <PropertyActions property={property} />
     </aside>
   )
 }

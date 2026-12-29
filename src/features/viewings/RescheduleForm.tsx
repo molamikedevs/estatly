@@ -63,8 +63,6 @@ export default function RescheduleForm({
             name="scheduled_at"
             id="reschedule_at"
             label="New date and time"
-            withTime
-            disablePast
             required
           />
           <SelectField
