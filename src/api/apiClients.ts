@@ -12,21 +12,27 @@ export async function getClientsApi(): Promise<Client[]> {
   const { data, error } = await supabase
     .from("clients")
     .select(
-      "*, agent:user_profiles!clients_assigned_agent_id_user_profiles_fkey(full_name, avatar, email), viewings(count)"
+      "*, agent:user_profiles!clients_assigned_agent_id_user_profiles_fkey(full_name, avatar, email), viewings(property:properties(id, title, main_image))"
     )
+    // Newest viewing first, so viewings[0] is the latest one
+    .order("scheduled_at", { referencedTable: "viewings", ascending: false })
     .order("created_at", { ascending: false })
 
   if (error) throw toRequestError(error, "Clients")
 
   // Without database types, Supabase guesses joins are arrays.
-  // agent is many-to-one (one object); viewings(count) comes back as [{ count }].
-  const rows = (data ?? []) as unknown as (Omit<Client, "viewing_count"> & {
-    viewings: { count: number }[]
+  // agent is many-to-one (one object); viewings is one-to-many (an array).
+  const rows = (data ?? []) as unknown as (Omit<
+    Client,
+    "viewing_count" | "latest_home"
+  > & {
+    viewings: { property: Client["latest_home"] }[]
   })[]
 
   return rows.map(({ viewings, ...client }) => ({
     ...client,
-    viewing_count: viewings[0]?.count ?? 0,
+    viewing_count: viewings.length,
+    latest_home: viewings[0]?.property ?? null,
   }))
 }
 

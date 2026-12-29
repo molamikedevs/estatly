@@ -1,12 +1,11 @@
+import Photo from "@/components/common/Photo"
 import { PROPERTY_STATUS_LABELS } from "@/lib/constants"
 import { formatPrice, formatSpecs } from "@/lib/helpers"
 import { cn } from "@/lib/utils"
 import type { Property } from "@/types/database"
-import { useState } from "react"
 import { Link } from "react-router-dom"
 
 export default function PropertyCard({ property }: { property: Property }) {
-  const [photoFailed, setPhotoFailed] = useState(false)
   const { status } = property
   const isClosed = status === "sold" || status === "rented"
 
@@ -15,18 +14,10 @@ export default function PropertyCard({ property }: { property: Property }) {
       <Link to={`/properties/${property.id}`} className="group block">
         {/* Phones: the photo goes from edge to edge */}
         <div className="relative h-60 bg-muted max-sm:-mx-5 lg:h-[290px]">
-          {property.main_image && !photoFailed && (
-            <img
-              src={property.main_image}
-              alt=""
-              loading="lazy"
-              onError={() => setPhotoFailed(true)}
-              className={cn(
-                "size-full object-cover",
-                isClosed && "opacity-75 grayscale"
-              )}
-            />
-          )}
+          <Photo
+            src={property.main_image}
+            className={cn(isClosed && "opacity-75 grayscale")}
+          />
 
           {/* Published is the normal case, so it has no label */}
           {status !== "published" && (

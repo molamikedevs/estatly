@@ -1,3 +1,4 @@
+import Photo from "@/components/common/Photo"
 import {
   formatDuration,
   formatViewingWhen,
@@ -87,13 +88,7 @@ export default function NextViewings({ viewings, isAgent }: NextViewingsProps) {
               className="grid grid-cols-[104px_minmax(0,1fr)] items-center gap-4 lg:grid-cols-[140px_minmax(0,1fr)] lg:gap-5"
             >
               <div className="h-[78px] bg-muted lg:h-[104px]">
-                {viewing.property?.main_image && (
-                  <img
-                    src={viewing.property.main_image}
-                    alt=""
-                    className="size-full object-cover"
-                  />
-                )}
+                <Photo src={viewing.property?.main_image} />
               </div>
               <div>
                 <p className="font-heading text-2xl leading-tight">

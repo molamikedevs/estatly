@@ -90,9 +90,13 @@ export default function ClientsBoard() {
                       <span className="text-brand">{clients.length}</span>
                     </h2>
                     <p className="mt-0.5 mb-4 text-muted-foreground">{text}</p>
-                    <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(15rem,100%),1fr))] gap-x-10">
+                    <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(13rem,100%),1fr))] gap-x-8 gap-y-9">
                       {clients.map((client) => (
-                        <ClientItem key={client.id} client={client} />
+                        <ClientItem
+                          key={client.id}
+                          client={client}
+                          large={status === "active"}
+                        />
                       ))}
                     </ul>
                   </section>
