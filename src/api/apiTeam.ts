@@ -41,12 +41,20 @@ export async function createTeamMemberApi(values: CreateTeamMemberValues) {
   if (!data.user) throw new Error("Account could not be created")
 
   // 4. As admin: give the role and activate
-  const { error: activateError } = await supabase
+  const { data: activated, error: activateError } = await supabase
     .from("user_profiles")
     .update({ role, is_active: true })
     .eq("user_id", data.user.id)
+    .select("id")
 
   if (activateError) throw toRequestError(activateError, "Team member")
+
+  // RLS blocks updates silently: no error, zero rows changed
+  if (activated.length === 0) {
+    throw new ForbiddenError(
+      "The account was created but could not be activated"
+    )
+  }
 }
 
 // Each person plus their workload, in one request
