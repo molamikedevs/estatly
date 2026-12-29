@@ -1,4 +1,4 @@
-import { useUser } from "@/features/auth/useUser"
+import { useUser } from "@/hooks/useUser"
 import type { Viewing, ViewingStatus } from "@/types/database"
 import { useState } from "react"
 import { useDeleteViewing } from "./useDeleteViewing"

@@ -1,6 +1,6 @@
 import DataRenderer from "@/components/common/DataRenderer"
+import { inDubai } from "@/lib/helpers"
 import { EMPTY_UPCOMING_VIEWINGS } from "@/lib/states"
-import { inDubai } from "@/lib/time-zone"
 import type { DashboardViewing } from "@/types/database"
 import { isToday } from "date-fns"
 import ViewingGroup from "./ViewingGroup"

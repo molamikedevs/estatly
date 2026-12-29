@@ -1,8 +1,8 @@
 import ErrorMessage from "@/components/common/ErrorMessage"
 import PageHeader from "@/components/common/PageHeader"
+import { useSettings } from "@/hooks/useSettings"
 import SettingsForm from "./SettingsForm"
 import SettingsSkeleton from "./SettingsSkeleton"
-import { useSettings } from "./useSettings"
 
 export default function AgencySettings() {
   const { isLoading, settings, error, refetch } = useSettings()

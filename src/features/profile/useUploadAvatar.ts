@@ -1,5 +1,5 @@
 import { uploadAvatarApi } from "@/api/apiProfile"
-import { useUser } from "@/features/auth/useUser"
+import { useUser } from "@/hooks/useUser"
 import { IMAGE_TYPES, MAX_IMAGE_SIZE } from "@/lib/constants"
 import { refreshPeople } from "@/lib/refreshPeople"
 import { resizeImage } from "@/lib/resizeImage"

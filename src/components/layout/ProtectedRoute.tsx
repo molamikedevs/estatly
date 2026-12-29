@@ -1,5 +1,5 @@
 import Loader from "@/components/common/Loader"
-import { useUser } from "@/features/auth/useUser"
+import { useUser } from "@/hooks/useUser"
 import type { ReactNode } from "react"
 import { Navigate } from "react-router-dom"
 

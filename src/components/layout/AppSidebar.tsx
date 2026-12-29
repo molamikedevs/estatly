@@ -11,7 +11,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import { useUser } from "@/features/auth/useUser"
+import { useUser } from "@/hooks/useUser"
 import { getNavItems, isActivePath, NAV_GROUPS } from "@/lib/nav-items"
 import { useEffect, useRef, type FocusEvent } from "react"
 import { Link, useLocation } from "react-router-dom"

@@ -1,4 +1,4 @@
-import { useUser } from "@/features/auth/useUser"
+import { useUser } from "@/hooks/useUser"
 import { CLIENT_STAGES } from "@/lib/constants"
 import type { Client, ClientStatus } from "@/types/database"
 import { useState } from "react"

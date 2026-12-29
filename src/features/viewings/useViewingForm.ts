@@ -1,4 +1,4 @@
-import { useSettings } from "@/features/settings/useSettings"
+import { useSettings } from "@/hooks/useSettings"
 import { viewingFormSchema, type ViewingFormValues } from "@/lib/validation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useEffect } from "react"
